@@ -1,3 +1,4 @@
+
 <script type="importmap">
 {
   "imports": {
@@ -19,12 +20,34 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
+      :root {
+        --bg-color: #010409;
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --glass-bg: rgba(255, 255, 255, 0.03);
+        --glass-border: rgba(255, 255, 255, 0.1);
+        --card-hover: rgba(14, 165, 233, 0.05);
+        --accent-blue: #0ea5e9;
+        --accent-glow: #38bdf8;
+      }
+
+      .light-mode {
+        --bg-color: #f8fafc;
+        --text-main: #0f172a;
+        --text-muted: #475569;
+        --glass-bg: rgba(15, 23, 42, 0.03);
+        --glass-border: rgba(15, 23, 42, 0.1);
+        --card-hover: rgba(14, 165, 233, 0.08);
+      }
+
       body {
         font-family: 'Inter', sans-serif;
-        background-color: #020617;
-        color: #f8fafc;
+        background-color: var(--bg-color);
+        color: var(--text-main);
         overflow-x: hidden;
+        transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
       }
+
       .mono { font-family: 'JetBrains Mono', monospace; }
       
       @keyframes glow {
@@ -35,42 +58,39 @@
         animation: glow 3s ease-in-out infinite;
       }
       
+      @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        33% { transform: translateY(-30px) rotate(5deg); }
+        66% { transform: translateY(-15px) rotate(-5deg); }
+      }
+      .animate-float {
+        animation: float 10s ease-in-out infinite;
+      }
+
+      @keyframes auditScan {
+        0% { transform: translateY(0); opacity: 0; }
+        20% { opacity: 1; }
+        80% { opacity: 1; }
+        100% { transform: translateY(400px); opacity: 0; }
+      }
+
+      @keyframes flowLine {
+        from { stroke-dashoffset: 30; }
+        to { stroke-dashoffset: 0; }
+      }
+
       .glass {
-        background: rgba(255, 255, 255, 0.03);
+        background: var(--glass-bg);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border: 1px solid var(--glass-border);
+        transition: background 0.3s ease, border 0.3s ease;
       }
 
       .text-gradient {
         background: linear-gradient(to right, #38bdf8, #818cf8);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-      }
-
-      @keyframes flowLine {
-        0% { background-position: 200% 0; }
-        100% { background-position: 0% 0; }
-      }
-
-      .evolution-line {
-        position: absolute;
-        top: 4rem;
-        left: 5%;
-        right: 5%;
-        height: 2px;
-        background: linear-gradient(90deg, 
-          rgba(14, 165, 233, 0) 0%, 
-          rgba(14, 165, 233, 0.2) 20%, 
-          rgba(56, 189, 248, 1) 50%, 
-          rgba(14, 165, 233, 0.2) 80%, 
-          rgba(14, 165, 233, 0) 100%
-        );
-        background-size: 200% 100%;
-        animation: flowLine 4s linear infinite;
-        box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
-        z-index: 0;
-        pointer-events: none;
       }
 
       @keyframes slide {
@@ -95,7 +115,6 @@
         transform: translateY(0);
       }
 
-      /* Tooltip Styling Enhanced */
       .tooltip {
         position: relative;
       }
@@ -106,7 +125,7 @@
         bottom: 140%;
         left: 50%;
         transform: translateX(-50%) translateY(10px);
-        background: rgba(2, 6, 23, 0.95);
+        background: var(--bg-color);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border: 1px solid rgba(56, 189, 248, 0.4);
@@ -148,15 +167,21 @@
       }
 
       .tooltip-desc {
-        color: #94a3b8;
+        color: var(--text-muted);
         font-size: 0.7rem;
         line-height: 1.4;
         font-weight: 400;
         display: block;
       }
+
+      /* Utilities for dynamic colors */
+      .bg-main { background-color: var(--bg-color); }
+      .text-main { color: var(--text-main); }
+      .text-muted { color: var(--text-muted); }
+      .hover-glass:hover { background: var(--card-hover); }
     </style>
   </head>
-  <body>
+  <body class="dark-mode">
     <div id="root"></div>
   </body>
 </html>

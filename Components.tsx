@@ -1,0 +1,152 @@
+
+import React, { useEffect, useState, useRef } from 'react';
+import { 
+  Settings, Layers, History, Target, Activity, Quote, Star, 
+  Linkedin, Twitter, Phone, Mail, TrendingUp, ShieldAlert, Award, Rocket,
+  HelpCircle
+} from 'lucide-react';
+
+export const RoboticHandIllustration: React.FC = () => (
+  <svg viewBox="0 0 200 200" className="w-full h-full text-sky-400 opacity-20 group-hover:opacity-40 transition-opacity duration-700">
+    <path d="M40 160 L60 100 L80 60 Q85 50 90 60 L100 100" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="animate-pulse" />
+    <path d="M60 100 L110 50 Q115 40 120 50 L130 90" fill="none" stroke="currentColor" strokeWidth="2" />
+    <path d="M100 100 L140 40 Q145 30 150 40 L160 80" fill="none" stroke="currentColor" strokeWidth="2" />
+    <path d="M130 110 L160 60 Q165 50 170 60 L180 100" fill="none" stroke="currentColor" strokeWidth="2" />
+    <path d="M40 160 Q70 180 120 160 L160 120" fill="none" stroke="currentColor" strokeWidth="4" />
+    <circle cx="60" cy="100" r="4" fill="currentColor" />
+    <circle cx="100" cy="100" r="4" fill="currentColor" />
+    <circle cx="130" cy="110" r="4" fill="currentColor" />
+    <circle cx="120" cy="160" r="6" fill="currentColor" className="animate-ping" />
+  </svg>
+);
+
+export const IndustrialIllustration: React.FC = () => (
+  <svg viewBox="0 0 400 400" className="w-full h-full text-sky-500/20" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 0 V400 M100 0 V400 M150 0 V400 M200 0 V400 M250 0 V400 M300 0 V400 M350 0 V400" stroke="currentColor" strokeWidth="0.5" />
+    <path d="M0 50 H400 M0 100 H400 M0 150 H400 M0 200 H400 M0 250 H400 M0 300 H400 M0 350 H400" stroke="currentColor" strokeWidth="0.5" />
+    <circle cx="200" cy="200" r="60" fill="none" stroke="#38bdf8" strokeWidth="1" strokeDasharray="10 5" className="animate-[spin_20s_linear_infinite]" />
+  </svg>
+);
+
+export const ParallaxCard: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = "" }) => {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [transform, setTransform] = useState("");
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    setTransform(`perspective(1000px) rotateX(${-y / 20}deg) rotateY(${x / 20}deg) scale3d(1.02, 1.02, 1.02)`);
+  };
+  return (
+    <div ref={cardRef} onMouseMove={handleMouseMove} onMouseLeave={() => setTransform("")}
+      style={{ transform, transition: transform ? "none" : "transform 0.5s ease" }}
+      className={`relative overflow-hidden rounded-2xl ${className}`}>{children}</div>
+  );
+};
+
+export const AnimatedCounter: React.FC<{ value: string; label: string; icon?: React.ReactNode }> = ({ value, label, icon }) => {
+  const numericValue = parseInt(value.match(/\d+/)?.[0] || "0");
+  const suffix = value.replace(/\d+/g, "");
+  const [count, setCount] = useState(0);
+  const elementRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        let start = 0;
+        const duration = 2000;
+        const startTime = performance.now();
+        const animate = (now: number) => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          setCount(Math.floor(progress * numericValue));
+          if (progress < 1) requestAnimationFrame(animate);
+        };
+        requestAnimationFrame(animate);
+        observer.disconnect();
+      }
+    }, { threshold: 0.5 });
+    if (elementRef.current) observer.observe(elementRef.current);
+    return () => observer.disconnect();
+  }, [numericValue]);
+
+  return (
+    <div ref={elementRef} className="text-center group">
+      {icon && <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 mb-4">{icon}</div>}
+      <div className="text-4xl font-black text-main mb-1">{count}{suffix}</div>
+      <div className="text-[10px] uppercase tracking-widest text-muted font-bold">{label}</div>
+    </div>
+  );
+};
+
+export const BackgroundRobotics: React.FC<{ theme: string }> = ({ theme }) => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = canvasRef.current; if (!canvas) return;
+    const ctx = canvas.getContext('2d'); if (!ctx) return;
+    let frame: number;
+    const init = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+    const draw = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = theme === 'dark' ? 'rgba(14, 165, 233, 0.05)' : 'rgba(14, 165, 233, 0.1)';
+      const size = 50;
+      for (let x = 0; x < canvas.width; x += size) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
+      for (let y = 0; y < canvas.height; y += size) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+      frame = requestAnimationFrame(draw);
+    };
+    window.addEventListener('resize', init); init(); draw();
+    return () => { window.removeEventListener('resize', init); cancelAnimationFrame(frame); };
+  }, [theme]);
+  return <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none z-0" />;
+};
+
+export const Footer: React.FC = () => (
+  <footer className="py-12 border-t border-sky-500/10 bg-slate-950/20">
+    <div className="container mx-auto px-6 grid md:grid-cols-3 gap-12 items-center">
+      <div>
+        <div className="flex items-center space-x-2 mb-4">
+          <Settings className="text-sky-500 w-6 h-6" />
+          <span className="text-xl font-bold tracking-tighter text-main">SGA INDUSTRIAL</span>
+        </div>
+        <p className="text-muted text-[10px] uppercase tracking-widest leading-relaxed">Flat.no.101, R V Gayathri Arcade, <br/>Gayatri Nagar, Godavari Homes, Hyderabad, 500055</p>
+      </div>
+      <div className="text-center space-y-2">
+         <div className="flex items-center justify-center space-x-2 text-xs font-bold text-main"><Phone size={14} className="text-sky-500"/><span>+91 7673902729</span></div>
+         <div className="flex items-center justify-center space-x-2 text-xs font-bold text-main"><Mail size={14} className="text-sky-500"/><span>sgaindustrialautomations@zohomail.in</span></div>
+      </div>
+      <div className="flex flex-col items-center md:items-end space-y-4">
+         <div className="flex space-x-4">
+           <a href="#" className="p-2 glass rounded-full hover:text-sky-400 transition-colors"><Linkedin size={18} /></a>
+           <a href="#" className="p-2 glass rounded-full hover:text-sky-400 transition-colors"><Twitter size={18} /></a>
+         </div>
+         <p className="text-muted text-[10px] uppercase tracking-widest">© 2024 SGA Industrial Automations</p>
+      </div>
+    </div>
+  </footer>
+);
+
+export const TestimonialCarousel: React.FC = () => {
+  const [active, setActive] = useState(0);
+  const items = [
+    { q: "SGA's integration of UNS architecture transformed our data silos into a real-time decision engine.", a: "Robert Chen", r: "Ops Director @ Apex" },
+    { q: "The team's deep understanding of IEC 61511 safety standards gave us complete confidence.", a: "Sarah Jenkins", r: "Lead Engineer @ NovaChem" }
+  ];
+  useEffect(() => { const i = setInterval(() => setActive(p => (p + 1) % items.length), 6000); return () => clearInterval(i); }, [items.length]);
+  return (
+    <section className="py-24 bg-slate-950/40 overflow-hidden relative">
+      <div className="container mx-auto px-6 max-w-5xl">
+        <div className="glass p-12 md:p-20 rounded-[3rem] border-sky-500/10 relative text-center">
+          <div className="relative z-10 min-h-[150px] flex flex-col justify-center">
+            {items.map((t, i) => active === i && (
+              <div key={i} className="animate-reveal">
+                <p className="text-xl md:text-2xl font-medium text-main mb-8 italic">"{t.q}"</p>
+                <h4 className="text-lg font-bold text-sky-400">{t.a}</h4>
+                <p className="text-[10px] uppercase tracking-widest text-muted">{t.r}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
