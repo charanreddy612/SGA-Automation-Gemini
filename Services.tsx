@@ -17,7 +17,7 @@ import {
   HardDrive,
   Radio,
   Microchip,
-  GanttChartSquare,
+  GanttChart,
   Binary
 } from 'lucide-react';
 import { ParallaxCard } from './Components';
@@ -263,7 +263,7 @@ export const ServicesPage: React.FC<{ setPage: (p: string) => void }> = ({ setPa
             <div className="grid md:grid-cols-3 gap-8">
                {[
                  { i: <Binary size={20}/>, l: "Protocol Neutral", d: "Integration across all major OEMs." },
-                 { i: <GanttChartSquare size={20}/>, l: "Scalable Logic", d: "Built for future expansion." },
+                 { i: <GanttChart size={20}/>, l: "Scalable Logic", d: "Built for future expansion." },
                  { i: <Microchip size={20}/>, l: "Edge Native", d: "Distributed computing as standard." }
                ].map((item, idx) => (
                  <div key={idx} className="glass p-8 rounded-3xl border-sky-500/5 text-left">

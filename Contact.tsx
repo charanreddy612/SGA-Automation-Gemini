@@ -3,12 +3,28 @@ import React, { useState, useEffect } from 'react';
 import { Mail, Phone, Navigation, CheckCircle, RefreshCw, Send, Radio, Terminal, Users, ExternalLink, Activity, ShieldCheck, History } from 'lucide-react';
 import { RoboticHandIllustration } from './Components';
 
-export const ContactPage: React.FC = () => {
+interface ContactPageProps {
+  prefill?: string | null;
+  clearPrefill?: () => void;
+}
+
+export const ContactPage: React.FC<ContactPageProps> = ({ prefill, clearPrefill }) => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: 'Consultation', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [activeField, setActiveField] = useState<string | null>(null);
   const [signalStrength, setSignalStrength] = useState(98);
+
+  useEffect(() => {
+    if (prefill) {
+      setFormData(prev => ({
+        ...prev,
+        subject: 'Consultation',
+        message: `I would like to request a formal quote for the following product: ${prefill}. Please provide pricing and availability for our facility in...`
+      }));
+      if (clearPrefill) clearPrefill();
+    }
+  }, [prefill, clearPrefill]);
 
   // Simulate changing signal strength for that "alive" feeling
   useEffect(() => {

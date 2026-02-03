@@ -1,16 +1,19 @@
 
 import React, { useEffect, useState } from 'react';
-import { Settings, Menu, Sun, Moon } from 'lucide-react';
+import { Settings, Menu, Sun, Moon, ChevronDown } from 'lucide-react';
 import { BackgroundRobotics, TestimonialCarousel, Footer } from './Components';
 import { HomePage } from './Home';
 import { AboutPage } from './About';
 import { ExpertisePage } from './Expertise';
 import { ServicesPage } from './Services';
 import { ContactPage } from './Contact';
+import { ProductsPage, ProductsDeltaPage, ProductsAutonicsPage } from './Products';
 
 export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('sga-theme') || 'dark');
   const [page, setPage] = useState('home');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [prefill, setPrefill] = useState<string | null>(null);
 
   useEffect(() => {
     const obs = new IntersectionObserver(e => e.forEach(entry => entry.isIntersecting && entry.target.classList.add('active')), { threshold: 0.1 });
@@ -25,7 +28,19 @@ export default function App() {
 
   useEffect(() => { window.scrollTo(0, 0); }, [page]);
 
-  const nav = [ {id:'home',l:'Home'}, {id:'about',l:'About'}, {id:'expertise',l:'Expertise'}, {id:'services',l:'Services'}, {id:'contact',l:'Contact'} ];
+  const nav = [ 
+    {id:'home',l:'Home'}, 
+    {id:'about',l:'About'}, 
+    {id:'expertise',l:'Expertise'}, 
+    {id:'services',l:'Services'}, 
+    {id:'products',l:'Products'},
+    {id:'contact',l:'Contact'} 
+  ];
+
+  const handleRequestQuote = (productName: string) => {
+    setPrefill(productName);
+    setPage('contact');
+  };
 
   return (
     <div className="min-h-screen bg-main text-main selection:bg-sky-500 selection:text-white overflow-x-hidden">
@@ -43,16 +58,47 @@ export default function App() {
           
           <div className="hidden md:flex items-center space-x-8">
             {nav.map(n => (
-              <button key={n.id} onClick={() => setPage(n.id)} className={`text-[11px] font-bold uppercase tracking-[0.2em] transition-all relative group ${page === n.id ? 'text-sky-400' : 'text-main hover:text-sky-400'}`}>
-                {n.l}<span className={`absolute -bottom-1 left-0 h-px bg-sky-500 transition-all ${page === n.id ? 'w-full' : 'w-0 group-hover:w-full'}`} />
-              </button>
+              <div key={n.id} className="relative group">
+                <button 
+                  onClick={() => setPage(n.id)} 
+                  className={`text-[11px] font-bold uppercase tracking-[0.2em] transition-all relative flex items-center space-x-1 ${page.startsWith(n.id) ? 'text-sky-400' : 'text-main hover:text-sky-400'}`}
+                >
+                  <span>{n.l}</span>
+                  {n.id === 'products' && <ChevronDown size={10} className="group-hover:rotate-180 transition-transform" />}
+                  <span className={`absolute -bottom-1 left-0 h-px bg-sky-500 transition-all ${page.startsWith(n.id) ? 'w-full' : 'w-0 group-hover:w-full'}`} />
+                </button>
+                
+                {n.id === 'products' && (
+                  <div className="absolute top-full left-0 mt-2 w-48 glass border border-sky-500/10 rounded-xl opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 overflow-hidden">
+                    <button onClick={() => setPage('products-delta')} className="w-full text-left px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-muted hover:text-sky-400 hover:bg-sky-500/5 transition-colors">DELTA Products</button>
+                    <button onClick={() => setPage('products-autonics')} className="w-full text-left px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-muted hover:text-sky-400 hover:bg-sky-500/5 transition-colors">Autonics Products</button>
+                  </div>
+                )}
+              </div>
             ))}
             <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} className="p-2 glass rounded-full hover:scale-110 transition-transform">
               {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
             </button>
           </div>
-          <button className="md:hidden text-main"><Menu size={24} /></button>
+          <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="md:hidden text-main"><Menu size={24} /></button>
         </div>
+
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden glass border-t border-sky-500/10 p-6 flex flex-col space-y-4 animate-reveal">
+            {nav.map(n => (
+              <div key={n.id} className="space-y-2">
+                <button onClick={() => { setPage(n.id); setIsMobileMenuOpen(false); }} className={`text-[11px] font-bold uppercase tracking-[0.2em] ${page === n.id ? 'text-sky-400' : 'text-main'}`}>{n.l}</button>
+                {n.id === 'products' && (
+                  <div className="pl-4 flex flex-col space-y-2 border-l border-sky-500/10">
+                    <button onClick={() => { setPage('products-delta'); setIsMobileMenuOpen(false); }} className="text-[9px] font-bold uppercase tracking-widest text-muted">DELTA Products</button>
+                    <button onClick={() => { setPage('products-autonics'); setIsMobileMenuOpen(false); }} className="text-[9px] font-bold uppercase tracking-widest text-muted">Autonics Products</button>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </nav>
 
       <main className="relative z-10">
@@ -60,7 +106,10 @@ export default function App() {
         {page === 'about' && <AboutPage />}
         {page === 'expertise' && <ExpertisePage setPage={setPage} />}
         {page === 'services' && <ServicesPage setPage={setPage} />}
-        {page === 'contact' && <ContactPage />}
+        {page === 'products' && <ProductsPage setPage={setPage} />}
+        {page === 'products-delta' && <ProductsDeltaPage setPage={setPage} onRequestQuote={handleRequestQuote} />}
+        {page === 'products-autonics' && <ProductsAutonicsPage setPage={setPage} onRequestQuote={handleRequestQuote} />}
+        {page === 'contact' && <ContactPage prefill={prefill} clearPrefill={() => setPrefill(null)} />}
         <TestimonialCarousel />
       </main>
       <Footer />
