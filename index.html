@@ -68,6 +68,14 @@
         animation: float 10s ease-in-out infinite;
       }
 
+      @keyframes spin-slow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      .animate-spin-slow {
+        animation: spin-slow 12s linear infinite;
+      }
+
       @keyframes auditScan {
         0% { transform: translateY(0); opacity: 0; }
         20% { opacity: 1; }
@@ -184,6 +192,6 @@
   </head>
   <body class="dark-mode">
     <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
+    <script type="module" src="./index.tsx"></script>
   </body>
 </html>

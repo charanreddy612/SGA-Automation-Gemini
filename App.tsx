@@ -1,13 +1,12 @@
-
 import React, { useEffect, useState } from 'react';
 import { Settings, Menu, Sun, Moon, ChevronDown } from 'lucide-react';
-import { BackgroundRobotics, TestimonialCarousel, Footer } from './Components';
-import { HomePage } from './Home';
-import { AboutPage } from './About';
-import { ExpertisePage } from './Expertise';
-import { ServicesPage } from './Services';
-import { ContactPage } from './Contact';
-import { ProductsPage, ProductsDeltaPage, ProductsAutonicsPage } from './Products';
+import { BackgroundRobotics, TestimonialCarousel, Footer } from './Components.tsx';
+import { HomePage } from './Home.tsx';
+import { AboutPage } from './About.tsx';
+import { ExpertisePage } from './Expertise.tsx';
+import { ServicesPage } from './Services.tsx';
+import { ContactPage } from './Contact.tsx';
+import { ProductsPage, ProductsDeltaPage, ProductsAutonicsPage } from './Products.tsx';
 
 export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('sga-theme') || 'dark');
