@@ -28,7 +28,7 @@ export const HomePage: React.FC<{ setPage: (p: string) => void }> = ({ setPage }
         <AnimatedCounter value="150+" label="Projects Delivered" icon={<Layers size={24} />} />
         <AnimatedCounter value="15" label="Years Experience" icon={<History size={24} />} />
         <AnimatedCounter value="12" label="Industry Sectors" icon={<Target size={24} />} />
-        <AnimatedCounter value="24/8" label="Active Monitoring" icon={<Activity size={24} />} />
+        <AnimatedCounter value="24/7" label="Active Monitoring" icon={<Activity size={24} />} />
       </div>
     </section>
 
