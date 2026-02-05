@@ -3,11 +3,60 @@ import React, { useEffect, useState, useRef } from 'react';
 import { 
   Settings, Layers, History, Target, Activity, Quote, Star, 
   Linkedin, Twitter, Phone, Mail, TrendingUp, ShieldAlert, Award, Rocket,
-  HelpCircle
+  HelpCircle, Terminal, ShieldCheck, ChevronsUpDown, Maximize2
 } from 'lucide-react';
 
+export const SGALogo: React.FC<{ className?: string; scrolled?: boolean }> = ({ className = "h-10", scrolled = false }) => (
+  <div className={`flex items-center gap-2 md:gap-4 transition-all duration-500 ease-in-out ${className} ${scrolled ? 'scale-[0.95]' : 'scale-100'}`}>
+    {/* Exact Official Brand Icon Reconstruction with Animations */}
+    <div className="h-full aspect-square flex items-center justify-center shrink-0 relative overflow-visible group">
+      <svg viewBox="0 0 100 100" className="h-full text-[#1B9B34] fill-current drop-shadow-[0_0_8px_rgba(27,155,52,0.3)]" xmlns="http://www.w3.org/2000/svg">
+        {/* Outer Brain Path - subtle pulse when scrolled */}
+        <path 
+          d="M48.5,88.4c-4.8,0.7-9.5-0.1-13.8-2.3c-0.4-0.2-0.6-0.6-0.5-1c0.1-0.4,0.5-0.7,0.9-0.7c0.1,0,0.1,0,0.2,0 c4,2,8.4,2.7,12.8,2.1c8.1-1.2,14.6-7.5,16.2-15.6c0.5-2.6,0.4-5.2-0.3-7.7c-0.1-0.4,0.1-0.9,0.5-1.1c0.4-0.2,0.9-0.1,1.1,0.3 c0.8,2.8,0.9,5.8,0.3,8.7C64.1,79.9,56.9,87.2,48.5,88.4z" 
+          className={`transition-all duration-700 ${scrolled ? 'opacity-100' : 'opacity-80'}`}
+        />
+        {/* Connection Leg */}
+        <path d="M42,91.7c-0.5,0-1-0.4-1-1c0-0.3,0.1-0.6,0.4-0.8l8.2-6.5c0.4-0.3,1-0.2,1.3,0.2c0.3,0.4,0.2,1-0.2,1.3l-8,6.3 C42.5,91.6,42.3,91.7,42,91.7z" />
+        {/* Main Head Outline */}
+        <path 
+          d="M50.4,80.7c-19.6,0-35.4-15.9-35.4-35.4c0-11,5-21.3,13.7-28.1c0.4-0.3,0.9-0.2,1.2,0.1c0.3,0.4,0.2,0.9-0.1,1.2 c-8.1,6.3-12.7,15.8-12.7,26c0,18.4,14.9,33.4,33.3,33.4c18.4,0,33.4-14.9,33.4-33.3c0-13.3-7.8-25.5-20-31.1 c-0.4-0.2-0.6-0.7-0.4-1.1s0.7-0.6,1.1-0.4c12.9,6,21.2,18.9,21.2,33.1C85.7,64.9,69.9,80.7,50.4,80.7z" 
+          className="transition-all duration-500"
+        />
+        {/* Rotating Internal Neural Ring */}
+        <g className={`origin-center transition-transform duration-1000 ${scrolled ? 'rotate-180' : 'rotate-0'}`}>
+          <path d="M50.4,63.1c-9.8,0-17.7-7.9-17.7-17.7c0-9.8,7.9-17.7,17.7-17.7c9.8,0,17.7,7.9,17.7,17.7C68.1,55.1,60.2,63.1,50.4,63.1z M50.4,29.6c-8.7,0-15.7,7.1-15.7,15.7c0,8.7,7.1,15.7,15.7,15.7c8.7,0,15.7-7.1,15.7-15.7C66.1,36.7,59,29.6,50.4,29.6z" />
+          <path d="M50.4,38.1c-0.6,0-1-0.4-1-1v-8.1c0-0.6,0.4-1,1-1s1,0.4,1,1v8.1C51.4,37.6,51,38.1,50.4,38.1z" />
+          <path d="M50.4,62.1c-0.6,0-1-0.4-1-1v-8.1c0-0.6,0.4-1,1-1s1,0.4,1,1v8.1C51.4,61.6,51,62.1,50.4,62.1z" />
+          <path d="M42.4,46.1h-8.1c-0.6,0-1-0.4-1-1s0.4-1,1-1h8.1c0.6,0,1,0.4,1,1S43,46.1,42.4,46.1z" />
+          <path d="M66.4,46.1h-8.1c-0.6,0-1-0.4-1-1s0.4-1,1-1h8.1c0.6,0,1,0.4,1,1S67,46.1,66.4,46.1z" />
+        </g>
+        {/* Core CPU / Neural Node */}
+        <path d="M50.4,51c-3.1,0-5.6-2.5-5.6-5.6c0-3.1,2.5-5.6,5.6-5.6c3.1,0,5.6,2.5,5.6,5.6C56,48.4,53.5,51,50.4,51z" className="animate-pulse" />
+        {/* Data Points */}
+        <g className={`transition-all duration-700 ${scrolled ? 'translate-y-[-2px] translate-x-[2px]' : ''}`}>
+          <circle cx="64.7" cy="30.3" r="3" className="animate-pulse" />
+          <circle cx="36" cy="59" r="3" />
+        </g>
+      </svg>
+    </div>
+    
+    {/* Brand Separator - Animates height on scroll */}
+    <div className={`w-[2px] bg-[#1B9B34] opacity-80 shrink-0 transition-all duration-500 ease-out ${scrolled ? 'h-[50%]' : 'h-[70%]'}`}></div>
+    
+    {/* Brand Typography - Sliding/Glitch transition on scroll */}
+    <div className="flex flex-col overflow-hidden relative">
+      <span className={`text-sm md:text-lg font-bold tracking-[0.05em] text-[#1B9B34] whitespace-nowrap transition-all duration-700 ease-out ${scrolled ? 'translate-x-0' : 'translate-x-0 md:translate-x-1'}`}>
+        SGA INDUSTRIAL AUTOMATIONS
+      </span>
+      {/* Decorative scanline for typography engagement */}
+      <div className={`absolute bottom-0 left-0 h-[1px] bg-[#1B9B34] transition-all duration-1000 ${scrolled ? 'w-full opacity-40' : 'w-0 opacity-0'}`} />
+    </div>
+  </div>
+);
+
 export const RoboticHandIllustration: React.FC = () => (
-  <svg viewBox="0 0 200 200" className="w-full h-full text-sky-400 opacity-20 group-hover:opacity-40 transition-opacity duration-700">
+  <svg viewBox="0 0 200 200" className="w-full h-full text-[#1B9B34] opacity-20 group-hover:opacity-40 transition-opacity duration-700">
     <path d="M40 160 L60 100 L80 60 Q85 50 90 60 L100 100" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="animate-pulse" />
     <path d="M60 100 L110 50 Q115 40 120 50 L130 90" fill="none" stroke="currentColor" strokeWidth="2" />
     <path d="M100 100 L140 40 Q145 30 150 40 L160 80" fill="none" stroke="currentColor" strokeWidth="2" />
@@ -21,10 +70,10 @@ export const RoboticHandIllustration: React.FC = () => (
 );
 
 export const IndustrialIllustration: React.FC = () => (
-  <svg viewBox="0 0 400 400" className="w-full h-full text-sky-500/20" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 400 400" className="w-full h-full text-[#1B9B34]/20" xmlns="http://www.w3.org/2000/svg">
     <path d="M50 0 V400 M100 0 V400 M150 0 V400 M200 0 V400 M250 0 V400 M300 0 V400 M350 0 V400" stroke="currentColor" strokeWidth="0.5" />
     <path d="M0 50 H400 M0 100 H400 M0 150 H400 M0 200 H400 M0 250 H400 M0 300 H400 M0 350 H400" stroke="currentColor" strokeWidth="0.5" />
-    <circle cx="200" cy="200" r="60" fill="none" stroke="#38bdf8" strokeWidth="1" strokeDasharray="10 5" className="animate-[spin_20s_linear_infinite]" />
+    <circle cx="200" cy="200" r="60" fill="none" stroke="#1B9B34" strokeWidth="1" strokeDasharray="10 5" className="animate-[spin_20s_linear_infinite]" />
   </svg>
 );
 
@@ -72,7 +121,7 @@ export const AnimatedCounter: React.FC<{ value: string; label: string; icon?: Re
 
   return (
     <div ref={elementRef} className="text-center group">
-      {icon && <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 mb-4">{icon}</div>}
+      {icon && <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#1B9B34]/10 text-[#1B9B34] mb-4">{icon}</div>}
       <div className="text-4xl font-black text-main mb-1">{count}{suffix}</div>
       <div className="text-[10px] uppercase tracking-widest text-muted font-bold">{label}</div>
     </div>
@@ -120,13 +169,12 @@ export const BackgroundRobotics: React.FC<{ theme: string }> = ({ theme }) => {
         if (!ctx) return;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = theme === 'dark' ? 'rgba(14, 165, 233, 0.4)' : 'rgba(14, 165, 233, 0.6)';
+        ctx.fillStyle = theme === 'dark' ? 'rgba(27, 155, 52, 0.4)' : 'rgba(27, 155, 52, 0.6)';
         ctx.fill();
         
-        // Technical node ring
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
-        ctx.strokeStyle = theme === 'dark' ? 'rgba(14, 165, 233, 0.05)' : 'rgba(14, 165, 233, 0.1)';
+        ctx.strokeStyle = theme === 'dark' ? 'rgba(27, 155, 52, 0.05)' : 'rgba(27, 155, 52, 0.1)';
         ctx.stroke();
       }
     }
@@ -141,7 +189,7 @@ export const BackgroundRobotics: React.FC<{ theme: string }> = ({ theme }) => {
     };
 
     const drawGrid = () => {
-      ctx.strokeStyle = theme === 'dark' ? 'rgba(14, 165, 233, 0.04)' : 'rgba(14, 165, 233, 0.08)';
+      ctx.strokeStyle = theme === 'dark' ? 'rgba(27, 155, 52, 0.04)' : 'rgba(27, 155, 52, 0.08)';
       ctx.lineWidth = 0.5;
       const size = 60;
       
@@ -169,8 +217,8 @@ export const BackgroundRobotics: React.FC<{ theme: string }> = ({ theme }) => {
           if (distance < connectionDistance) {
             const opacity = 1 - (distance / connectionDistance);
             ctx.strokeStyle = theme === 'dark' 
-              ? `rgba(14, 165, 233, ${opacity * 0.15})` 
-              : `rgba(14, 165, 233, ${opacity * 0.25})`;
+              ? `rgba(27, 155, 52, ${opacity * 0.15})` 
+              : `rgba(27, 155, 52, ${opacity * 0.25})`;
             ctx.lineWidth = 0.5;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
@@ -208,23 +256,22 @@ export const BackgroundRobotics: React.FC<{ theme: string }> = ({ theme }) => {
 };
 
 export const Footer: React.FC = () => (
-  <footer className="py-12 border-t border-sky-500/10 bg-slate-950/20">
+  <footer className="py-12 border-t border-[#1B9B34]/10 bg-slate-950/20">
     <div className="container mx-auto px-6 grid md:grid-cols-3 gap-12 items-center">
       <div>
-        <div className="flex items-center space-x-2 mb-4">
-          <Settings className="text-sky-500 w-6 h-6" />
-          <span className="text-xl font-bold tracking-tighter text-main">SGA INDUSTRIAL</span>
+        <div className="mb-4">
+          <SGALogo className="h-8 md:h-10" />
         </div>
         <p className="text-muted text-[10px] uppercase tracking-widest leading-relaxed">Flat.no.101, R V Gayathri Arcade, <br/>Gayatri Nagar, Godavari Homes, Hyderabad, 500055</p>
       </div>
       <div className="text-center space-y-2">
-         <div className="flex items-center justify-center space-x-2 text-xs font-bold text-main"><Phone size={14} className="text-sky-500"/><span>+91 7673902729</span></div>
-         <div className="flex items-center justify-center space-x-2 text-xs font-bold text-main"><Mail size={14} className="text-sky-500"/><span>sgaindustrialautomations@zohomail.in</span></div>
+         <div className="flex items-center justify-center space-x-2 text-xs font-bold text-main"><Phone size={14} className="text-[#1B9B34]"/><span>+91 7673902729</span></div>
+         <div className="flex items-center justify-center space-x-2 text-xs font-bold text-main"><Mail size={14} className="text-[#1B9B34]"/><span>sgaindustrialautomations@zohomail.in</span></div>
       </div>
       <div className="flex flex-col items-center md:items-end space-y-4">
          <div className="flex space-x-4">
-           <a href="#" className="p-2 glass rounded-full hover:text-sky-400 transition-colors"><Linkedin size={18} /></a>
-           <a href="#" className="p-2 glass rounded-full hover:text-sky-400 transition-colors"><Twitter size={18} /></a>
+           <a href="#" className="p-2 glass rounded-full hover:text-[#1B9B34] transition-colors"><Linkedin size={18} /></a>
+           <a href="#" className="p-2 glass rounded-full hover:text-[#1B9B34] transition-colors"><Twitter size={18} /></a>
          </div>
          <p className="text-muted text-[10px] uppercase tracking-widest">© 2024 SGA Industrial Automations</p>
       </div>
@@ -242,12 +289,12 @@ export const TestimonialCarousel: React.FC = () => {
   return (
     <section className="py-24 bg-slate-950/40 overflow-hidden relative">
       <div className="container mx-auto px-6 max-w-5xl">
-        <div className="glass p-12 md:p-20 rounded-[3rem] border-sky-500/10 relative text-center">
+        <div className="glass p-12 md:p-20 rounded-[3rem] border-[#1B9B34]/10 relative text-center">
           <div className="relative z-10 min-h-[150px] flex flex-col justify-center">
             {items.map((t, i) => active === i && (
               <div key={i} className="animate-reveal">
                 <p className="text-xl md:text-2xl font-medium text-main mb-8 italic">"{t.q}"</p>
-                <h4 className="text-lg font-bold text-sky-400">{t.a}</h4>
+                <h4 className="text-lg font-bold text-[#1B9B34]">{t.a}</h4>
                 <p className="text-[10px] uppercase tracking-widest text-muted">{t.r}</p>
               </div>
             ))}
