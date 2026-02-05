@@ -364,8 +364,8 @@ export const Footer: React.FC = () => (
           <SGALogo className="h-8 md:h-10" />
         </div>
         <p className="text-muted text-[10px] uppercase tracking-widest leading-relaxed">
-          Flat.no.101, R V Gayathri Arcade, <br />
-          Gayatri Nagar, Godavari Homes, Hyderabad, 500055
+          Plot no 1-9-202/29/15A, <br />
+          EC complex kushaiguda, Hyderabad, 500062
         </p>
       </div>
       <div className="text-center space-y-2">
