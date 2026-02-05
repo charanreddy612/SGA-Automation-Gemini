@@ -171,8 +171,9 @@ export const AnimatedCounter: React.FC<{
   label: string;
   icon?: React.ReactNode;
 }> = ({ value, label, icon }) => {
-  const numericValue = parseInt(value.match(/\d+/)?.[0] || "0");
-  const suffix = value.replace(/\d+/g, "");
+  const match = value.match(/^(\d+)(.*)$/);
+  const numericValue = match ? parseInt(match[1], 10) : 0;
+  const suffix = match ? match[2] : "";
   const [count, setCount] = useState(0);
   const elementRef = useRef<HTMLDivElement>(null);
 
