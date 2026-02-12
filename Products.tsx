@@ -173,7 +173,7 @@ export const ProductsPage: React.FC<{ setPage: (p: string) => void }> = ({ setPa
             <div className="w-20 h-20 bg-[#1B9B34]/10 rounded-2xl flex items-center justify-center text-[#1B9B34] mb-8 group-hover:bg-[#1B9B34] group-hover:text-white transition-all shadow-[0_0_20px_rgba(27,155,52,0.1)]">
               <Database size={40} />
             </div>
-            <h2 className="text-4xl font-black text-main mb-4 italic z-10 text-nowrap">SWASTIK <span className="text-[#1B9B34]">Automation</span></h2>
+            <h2 className="text-4xl font-black text-main mb-4 italic z-10">SWASTIK <span className="text-[#1B9B34]">Automation</span></h2>
             <p className="text-muted text-sm leading-relaxed mb-10 z-10">Industrial instrumentation, PID controllers, thyristors, and scientific control systems for extreme process environments.</p>
             <div className="mt-auto">
               <button 
