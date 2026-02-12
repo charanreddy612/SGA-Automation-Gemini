@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { Menu, Sun, Moon, ChevronDown } from 'lucide-react';
 import { BackgroundRobotics, TestimonialCarousel, Footer, SGALogo } from './Components.tsx';
@@ -7,7 +6,7 @@ import { AboutPage } from './About.tsx';
 import { ExpertisePage } from './Expertise.tsx';
 import { ServicesPage } from './Services.tsx';
 import { ContactPage } from './Contact.tsx';
-import { ProductsPage, ProductsDeltaPage, ProductsAutonicsPage } from './Products.tsx';
+import { ProductsPage, ProductsDeltaPage, ProductsAutonicsPage, ProductsSwastikPage } from './Products.tsx';
 
 export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('sga-theme') || 'dark');
@@ -74,9 +73,10 @@ export default function App() {
                 </button>
                 
                 {n.id === 'products' && (
-                  <div className="absolute top-full left-0 mt-2 w-48 glass border border-[#1B9B34]/10 rounded-xl opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 overflow-hidden">
+                  <div className="absolute top-full left-0 mt-2 w-56 glass border border-[#1B9B34]/10 rounded-xl opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 overflow-hidden">
                     <button onClick={() => setPage('products-delta')} className="w-full text-left px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-muted hover:text-[#1B9B34] hover:bg-[#1B9B34]/5 transition-colors">DELTA Products</button>
                     <button onClick={() => setPage('products-autonics')} className="w-full text-left px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-muted hover:text-[#1B9B34] hover:bg-[#1B9B34]/5 transition-colors">Autonics Products</button>
+                    <button onClick={() => setPage('products-swastik')} className="w-full text-left px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-muted hover:text-[#1B9B34] hover:bg-[#1B9B34]/5 transition-colors">Swastik Automation</button>
                   </div>
                 )}
               </div>
@@ -98,6 +98,7 @@ export default function App() {
                   <div className="pl-4 flex flex-col space-y-2 border-l border-[#1B9B34]/10">
                     <button onClick={() => { setPage('products-delta'); setIsMobileMenuOpen(false); }} className="text-[9px] font-bold uppercase tracking-widest text-muted">DELTA Products</button>
                     <button onClick={() => { setPage('products-autonics'); setIsMobileMenuOpen(false); }} className="text-[9px] font-bold uppercase tracking-widest text-muted">Autonics Products</button>
+                    <button onClick={() => { setPage('products-swastik'); setIsMobileMenuOpen(false); }} className="text-[9px] font-bold uppercase tracking-widest text-muted">Swastik Automation</button>
                   </div>
                 )}
               </div>
@@ -119,6 +120,7 @@ export default function App() {
         {page === 'products' && <ProductsPage setPage={setPage} />}
         {page === 'products-delta' && <ProductsDeltaPage setPage={setPage} onRequestQuote={handleRequestQuote} />}
         {page === 'products-autonics' && <ProductsAutonicsPage setPage={setPage} onRequestQuote={handleRequestQuote} />}
+        {page === 'products-swastik' && <ProductsSwastikPage setPage={setPage} onRequestQuote={handleRequestQuote} />}
         {page === 'contact' && <ContactPage prefill={prefill} clearPrefill={() => setPrefill(null)} />}
         <TestimonialCarousel />
       </main>
