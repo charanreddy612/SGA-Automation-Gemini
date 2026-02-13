@@ -61,12 +61,31 @@ export const ContactPage: React.FC<ContactPageProps> = ({ prefill, clearPrefill 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate high-speed industrial data transmission
+
+    // Constructing professional industrial inquiry email body
+    const mailToAddress = "sgaindustrialautomations@zohomail.in";
+    const subject = encodeURIComponent(`Industrial Inquiry: ${formData.subject} - from ${formData.name}`);
+    const body = encodeURIComponent(
+      `SGA Technical Uplink Request\n` +
+      `----------------------------\n` +
+      `From: ${formData.name}\n` +
+      `Contact Email: ${formData.email}\n` +
+      `Category: ${formData.subject}\n\n` +
+      `Technical Requirements:\n` +
+      `${formData.message}\n\n` +
+      `----------------------------\n` +
+      `Transmission Date: ${new Date().toLocaleString()}`
+    );
+
+    // Opening mail client
+    window.location.href = `mailto:${mailToAddress}?subject=${subject}&body=${body}`;
+
+    // Simulate high-speed industrial data transmission for the UI success state
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSuccess(true);
       setFormData({ name: '', email: '', subject: 'Consultation', message: '' });
-    }, 2500);
+    }, 1500);
   };
 
   return (
