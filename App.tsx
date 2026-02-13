@@ -121,7 +121,7 @@ export default function App() {
       {/* Floating WhatsApp Hub */}
       <div className="fixed bottom-8 right-8 z-[100] group flex flex-col items-end">
         <div className="mb-4 glass px-4 py-2 rounded-xl border-[#1B9B34]/20 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 pointer-events-none">
-          <span className="text-[10px] font-black text-[#1B9B34] uppercase tracking-widest">Technical Uplink</span>
+          <span className="text-[10px] font-black text-[#1B9B34] uppercase tracking-widest">Let's connect</span>
         </div>
         <button 
           onClick={openWhatsApp}
