@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { 
   SearchCode, 
@@ -76,7 +75,7 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* Section 1: Lifecycle of Excellence - Kinetic Flow */}
-      <section className="py-40 bg-slate-950/20 relative overflow-hidden border-y border-sky-500/5 reveal">
+      <section className="py-40 relative overflow-hidden border-y border-sky-500/5 reveal bg-main/5">
         <div className="absolute inset-0 bg-grid-white/[0.02] pointer-events-none" />
         <div className="container mx-auto px-6 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
@@ -98,7 +97,7 @@ export const AboutPage: React.FC = () => {
             
             {lifecycle.map((step, i) => (
               <div key={i} className="relative group">
-                <ParallaxCard className="glass p-10 rounded-[2.5rem] border-sky-500/10 bg-slate-900/60 hover:border-sky-500/40 transition-all duration-700 shadow-[0_0_50px_rgba(0,0,0,0.3)]">
+                <ParallaxCard className="glass p-10 rounded-[2.5rem] border-sky-500/10 bg-main/10 hover:border-sky-500/40 transition-all duration-700 shadow-xl">
                   <div className="absolute -right-4 -top-4 text-7xl font-black text-sky-500/5 select-none transition-all group-hover:text-sky-500/10">
                     {step.s}
                   </div>
@@ -106,7 +105,7 @@ export const AboutPage: React.FC = () => {
                     {step.i}
                   </div>
                   <h3 className="text-2xl font-black text-main mb-4 group-hover:text-sky-400 transition-colors">{step.t}</h3>
-                  <p className="text-muted text-xs leading-relaxed mb-8 opacity-80">{step.d}</p>
+                  <p className="text-muted text-xs leading-relaxed mb-8 font-medium">{step.d}</p>
                   
                   <div className="flex items-center space-x-2 text-[9px] font-black uppercase tracking-[0.2em] text-sky-500/60 group-hover:text-sky-400 transition-colors">
                     <Terminal size={12} />
@@ -114,7 +113,7 @@ export const AboutPage: React.FC = () => {
                   </div>
                 </ParallaxCard>
                 {/* Visual Step Indicator */}
-                <div className="hidden md:flex absolute top-1/2 -right-4 w-8 h-8 rounded-full bg-slate-950 border border-sky-500/20 -translate-y-1/2 items-center justify-center z-20 group-last:hidden group-hover:border-sky-500 transition-colors">
+                <div className="hidden md:flex absolute top-1/2 -right-4 w-8 h-8 rounded-full bg-main border border-sky-500/20 -translate-y-1/2 items-center justify-center z-20 group-last:hidden group-hover:border-sky-500 transition-colors">
                    <ArrowRight size={14} className="text-sky-500/40 group-hover:text-sky-500" />
                 </div>
               </div>
@@ -142,13 +141,13 @@ export const AboutPage: React.FC = () => {
                 { i: <Users />, t: "Collaborative Robotics", d: "SGA designs environments where cobots amplify human skill rather than replacing it.", c: "emerald" },
                 { i: <Zap />, t: "Hyper-Efficiency", d: "Minimizing energy waste through deterministic logic and AI-driven load management.", c: "sky" }
               ].map((item, idx) => (
-                <div key={idx} className={`flex items-start space-x-6 p-8 glass rounded-3xl border-${item.c}-500/10 bg-${item.c}-500/5 group hover:bg-${item.c}-500/10 transition-all`}>
+                <div key={idx} className={`flex items-start space-x-6 p-8 glass rounded-3xl border-${item.c}-500/10 bg-main/5 group hover:bg-${item.c}-500/10 transition-all shadow-md`}>
                   <div className={`p-4 bg-${item.c}-500/10 text-${item.c}-400 rounded-2xl group-hover:scale-110 transition-transform`}>
                     {item.i}
                   </div>
                   <div>
                     <div className={`text-xs font-black text-${item.c}-400 uppercase tracking-widest mb-2`}>{item.t}</div>
-                    <div className="text-sm text-main leading-relaxed opacity-80 font-medium">{item.d}</div>
+                    <div className="text-sm text-main leading-relaxed font-medium opacity-90">{item.d}</div>
                   </div>
                 </div>
               ))}
@@ -158,7 +157,7 @@ export const AboutPage: React.FC = () => {
           <div className="relative group">
             <div className="absolute -inset-4 bg-sky-500/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
             
-            <div className="glass p-10 md:p-14 rounded-[4rem] border-sky-500/10 bg-slate-900/60 overflow-hidden relative shadow-2xl">
+            <div className="glass p-10 md:p-14 rounded-[4rem] border-sky-500/10 bg-main/5 overflow-hidden relative shadow-2xl">
               {/* Scanline Effect */}
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-sky-500/[0.03] to-transparent animate-[auditScan_8s_linear_infinite] pointer-events-none" />
               
@@ -182,7 +181,7 @@ export const AboutPage: React.FC = () => {
                         <span>{row.l}</span>
                         <span className="text-sky-400">{row.v5}</span>
                       </div>
-                      <div className="h-2 w-full bg-slate-800/50 rounded-full overflow-hidden border border-sky-500/5">
+                      <div className="h-2 w-full bg-main/10 rounded-full overflow-hidden border border-sky-500/5">
                         <div className="h-full bg-sky-500/40 group-hover/row:bg-sky-400 transition-all duration-1000" style={{ width: `${row.p}%` }} />
                       </div>
                     </div>
@@ -201,13 +200,13 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* Section 3: Governance & Technical Rigor - The Grid */}
-      <section className="py-40 bg-slate-950/40 relative reveal">
+      <section className="py-40 relative reveal bg-main/5">
         <div className="absolute top-0 left-0 w-full h-[1px] bg-sky-500/10" />
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-16 mb-24">
             <div className="lg:col-span-5">
                <h2 className="text-4xl font-black text-main mb-6 tracking-tighter">Governance & <br/><span className="text-sky-400">Technical Rigor.</span></h2>
-               <p className="text-muted leading-relaxed">
+               <p className="text-muted leading-relaxed font-medium">
                   Every line of logic deployed by SGA undergoes a rigorous verification protocol. We operate in zero-failure environments where technical precision is a moral obligation.
                </p>
                <div className="mt-10 flex flex-wrap gap-4">
@@ -218,7 +217,7 @@ export const AboutPage: React.FC = () => {
             
             <div className="lg:col-span-7 grid md:grid-cols-2 gap-6">
               {standards.map((std, i) => (
-                <div key={i} className="glass p-8 rounded-3xl border-sky-500/10 hover:border-sky-500/50 transition-all group cursor-default relative overflow-hidden">
+                <div key={i} className="glass p-8 rounded-3xl border-sky-500/10 hover:border-sky-500/50 transition-all group cursor-default relative overflow-hidden bg-main/5 shadow-lg">
                   <div className="absolute -right-4 -bottom-4 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
                     {std.icon}
                   </div>
@@ -228,27 +227,27 @@ export const AboutPage: React.FC = () => {
                     </div>
                     <h4 className="text-lg font-black text-main tracking-tighter">{std.l}</h4>
                   </div>
-                  <p className="text-[11px] text-muted leading-relaxed uppercase font-bold tracking-[0.1em]">{std.d}</p>
+                  <p className="text-[11px] text-muted leading-relaxed uppercase font-black tracking-[0.1em]">{std.d}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* New Interactive Status Bar */}
-          <div className="p-8 md:p-12 glass rounded-[3.5rem] border-sky-500/10 bg-gradient-to-r from-sky-500/10 to-transparent flex flex-col md:flex-row items-center justify-between gap-12 group overflow-hidden relative">
+          {/* Interactive Status Bar */}
+          <div className="p-8 md:p-12 glass rounded-[3.5rem] border-sky-500/10 bg-gradient-to-r from-sky-500/10 to-transparent flex flex-col md:flex-row items-center justify-between gap-12 group overflow-hidden relative shadow-2xl">
             <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-from)_0%,_transparent_70%)] from-sky-500/5 pointer-events-none" />
             <div className="flex items-center space-x-8 relative z-10">
               <div className="relative">
                 <div className="w-20 h-20 rounded-full border-2 border-sky-500/20 flex items-center justify-center group-hover:border-sky-500 transition-colors duration-500">
                   <ShieldCheck size={36} className="text-sky-500 group-hover:scale-110 transition-transform" />
                 </div>
-                <div className="absolute -top-1 -right-1 w-6 h-6 bg-emerald-500 rounded-full border-4 border-slate-950 flex items-center justify-center">
+                <div className="absolute -top-1 -right-1 w-6 h-6 bg-emerald-500 rounded-full border-4 border-main flex items-center justify-center">
                    <div className="w-1.5 h-1.5 bg-white rounded-full animate-ping"/>
                 </div>
               </div>
               <div>
                 <h3 className="text-2xl font-black text-main group-hover:text-sky-400 transition-colors">Rigorous Technical Audit</h3>
-                <p className="text-muted text-sm font-medium">Verify your industrial safety protocols with our Hyderabad specialists.</p>
+                <p className="text-muted text-sm font-bold">Verify your industrial safety protocols with our Hyderabad specialists.</p>
               </div>
             </div>
             <button className="relative z-10 px-12 py-5 bg-sky-500 text-white font-black rounded-2xl flex items-center space-x-4 uppercase tracking-[0.3em] text-[10px] hover:bg-sky-400 transition-all shadow-[0_20px_40px_-10px_rgba(14,165,233,0.5)] active:scale-95">
