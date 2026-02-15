@@ -1,6 +1,5 @@
-
 import React, { useEffect, useState } from 'react';
-import { Menu, Sun, Moon, ChevronDown, MessageCircle } from 'lucide-react';
+import { Menu, Sun, Moon, ChevronDown, MessageCircle, GraduationCap } from 'lucide-react';
 import { BackgroundRobotics, TestimonialCarousel, Footer, SGALogo } from './Components.tsx';
 import { HomePage } from './Home.tsx';
 import { AboutPage } from './About.tsx';
@@ -8,6 +7,7 @@ import { ExpertisePage } from './Expertise.tsx';
 import { ServicesPage } from './Services.tsx';
 import { ContactPage } from './Contact.tsx';
 import { ProductsPage, ProductsDeltaPage, ProductsAutonicsPage, ProductsSwastikPage } from './Products.tsx';
+import { TrainingPage } from './Training.tsx';
 
 export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('sga-theme') || 'dark');
@@ -43,6 +43,7 @@ export default function App() {
     {id:'expertise',l:'Expertise'}, 
     {id:'services',l:'Services'}, 
     {id:'products',l:'Products'},
+    {id:'training',l:'Training'},
     {id:'contact',l:'Contact'} 
   ];
 
@@ -142,6 +143,7 @@ export default function App() {
         {page === 'products-delta' && <ProductsDeltaPage setPage={setPage} onRequestQuote={handleRequestQuote} />}
         {page === 'products-autonics' && <ProductsAutonicsPage setPage={setPage} onRequestQuote={handleRequestQuote} />}
         {page === 'products-swastik' && <ProductsSwastikPage setPage={setPage} onRequestQuote={handleRequestQuote} />}
+        {page === 'training' && <TrainingPage setPage={setPage} />}
         {page === 'contact' && <ContactPage prefill={prefill} clearPrefill={() => setPrefill(null)} />}
         <TestimonialCarousel />
       </main>
