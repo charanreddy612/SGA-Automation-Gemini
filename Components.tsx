@@ -9,29 +9,11 @@ import {
 export const SGALogo: React.FC<{ className?: string; scrolled?: boolean }> = ({ className = "h-10", scrolled = false }) => (
   <div className={`flex items-center gap-2 md:gap-4 transition-all duration-500 ease-in-out ${className} ${scrolled ? 'scale-[0.95]' : 'scale-100'}`}>
     <div className="h-full aspect-square flex items-center justify-center shrink-0 relative overflow-visible group">
-      <svg viewBox="0 0 100 100" className="h-full text-[#1B9B34] fill-current drop-shadow-[0_0_8px_rgba(27,155,52,0.3)]" xmlns="http://www.w3.org/2000/svg">
-        <path 
-          d="M48.5,88.4c-4.8,0.7-9.5-0.1-13.8-2.3c-0.4-0.2-0.6-0.6-0.5-1c0.1-0.4,0.5-0.7,0.9-0.7c0.1,0,0.1,0,0.2,0 c4,2,8.4,2.7,12.8,2.1c8.1-1.2,14.6-7.5,16.2-15.6c0.5-2.6,0.4-5.2-0.3-7.7c-0.1-0.4,0.1-0.9,0.5-1.1c0.4-0.2,0.9-0.1,1.1,0.3 c0.8,2.8,0.9,5.8,0.3,8.7C64.1,79.9,56.9,87.2,48.5,88.4z" 
-          className={`transition-all duration-700 ${scrolled ? 'opacity-100' : 'opacity-80'}`}
-        />
-        <path d="M42,91.7c-0.5,0-1-0.4-1-1c0-0.3,0.1-0.6,0.4-0.8l8.2-6.5c0.4-0.3,1-0.2,1.3,0.2c0.3,0.4,0.2,1-0.2,1.3l-8,6.3 C42.5,91.6,42.3,91.7,42,91.7z" />
-        <path 
-          d="M50.4,80.7c-19.6,0-35.4-15.9-35.4-35.4c0-11,5-21.3,13.7-28.1c0.4-0.3,0.9-0.2,1.2,0.1c0.3,0.4,0.2,0.9-0.1,1.2 c-8.1,6.3-12.7,15.8-12.7,26c0,18.4,14.9,33.4,33.3,33.4c18.4,0,33.4-14.9,33.4-33.3c0-13.3-7.8-25.5-20-31.1 c-0.4-0.2-0.6-0.7-0.4-1.1s0.7-0.6,1.1-0.4c12.9,6,21.2,18.9,21.2,33.1C85.7,64.9,69.9,80.7,50.4,80.7z" 
-          className="transition-all duration-500"
-        />
-        <g className={`origin-center transition-transform duration-1000 ${scrolled ? 'rotate-180' : 'rotate-0'}`}>
-          <path d="M50.4,63.1c-9.8,0-17.7-7.9-17.7-17.7c0-9.8,7.9-17.7,17.7-17.7c9.8,0,17.7,7.9,17.7,17.7C68.1,55.1,60.2,63.1,50.4,63.1z M50.4,29.6c-8.7,0-15.7,7.1-15.7,15.7c0,8.7,7.1,15.7,15.7,15.7c8.7,0,15.7-7.1,15.7-15.7C66.1,36.7,59,29.6,50.4,29.6z" />
-          <path d="M50.4,38.1c-0.6,0-1-0.4-1-1v-8.1c0-0.6,0.4-1,1-1s1,0.4,1,1v8.1C51.4,37.6,51,38.1,50.4,38.1z" />
-          <path d="M50.4,62.1c-0.6,0-1-0.4-1-1v-8.1c0-0.6,0.4-1,1-1s1,0.4,1,1v8.1C51.4,61.6,51,62.1,50.4,62.1z" />
-          <path d="M42.4,46.1h-8.1c-0.6,0-1-0.4-1-1s0.4-1,1-1h8.1c0.6,0,1,0.4,1,1S43,46.1,42.4,46.1z" />
-          <path d="M66.4,46.1h-8.1c-0.6,0-1-0.4-1-1s0.4-1,1-1h8.1c0.6,0,1,0.4,1,1S67,46.1,66.4,46.1z" />
-        </g>
-        <path d="M50.4,51c-3.1,0-5.6-2.5-5.6-5.6c0-3.1,2.5-5.6,5.6-5.6c3.1,0,5.6,2.5,5.6,5.6C56,48.4,53.5,51,50.4,51z" className="animate-pulse" />
-        <g className={`transition-all duration-700 ${scrolled ? 'translate-y-[-2px] translate-x-[2px]' : ''}`}>
-          <circle cx="64.7" cy="30.3" r="3" className="animate-pulse" />
-          <circle cx="36" cy="59" r="3" />
-        </g>
-      </svg>
+      <img
+        src="/logo.png" // <-- put your logo inside /public
+        alt="SGA Industrial Automations"
+        className="h-full w-auto object-contain"
+      />
     </div>
     <div className={`w-[2px] bg-[#1B9B34] opacity-80 shrink-0 transition-all duration-500 ease-out ${scrolled ? 'h-[50%]' : 'h-[70%]'}`}></div>
     <div className="flex flex-col overflow-hidden relative">
