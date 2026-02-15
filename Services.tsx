@@ -1,286 +1,249 @@
-
-import React from 'react';
+import React, { useState } from 'react';
 import { 
-  Factory, 
-  Network, 
-  Monitor, 
-  TrendingUp, 
-  ArrowRight, 
-  Cpu, 
+  Leaf, 
+  Pickaxe, 
+  Microscope, 
+  Zap as PowerIcon, 
+  Package, 
+  Droplets, 
   ShieldCheck, 
-  Activity, 
-  Zap, 
-  Workflow, 
-  Database, 
-  Layout, 
-  LineChart,
-  HardDrive,
-  Radio,
-  Microchip,
-  GanttChart,
-  Binary
+  TrendingUp, 
+  ChevronRight, 
+  ArrowRight,
+  Target,
+  Cpu,
+  Zap,
+  Activity,
+  Workflow
 } from 'lucide-react';
 import { ParallaxCard } from './Components';
 
-export const ServicesPage: React.FC<{ setPage: (p: string) => void }> = ({ setPage }) => {
-  const categories = [
+export const ExpertisePage: React.FC<{ setPage: (p: string) => void }> = ({ setPage }) => {
+  const [active, setActive] = useState(0);
+
+  const sectors = [
     {
-      id: "ot",
-      title: "Automation (OT)",
-      icon: <Factory size={40} />,
-      summary: "Operational Technology is the mechanical heartbeat of Industry 5.0. We specialize in rugged, fail-safe control logic that bridges high-voltage power with nanosecond-precision execution.",
-      subServices: [
-        { 
-          name: "PLC & DCS Systems", 
-          desc: "Expert integration of multi-vendor architectures (Siemens, Rockwell, Schneider, Honeywell) for distributed control and high-speed synchronized motion.", 
-          keywords: "TIA Portal, Studio 5000, IEC 61131-3, Ladder Logic, Structured Text" 
-        },
-        { 
-          name: "Safety Instrumented Systems (SIS)", 
-          desc: "Implementation of SIL-2 and SIL-3 rated safety layers. We design for emergency shutdown (ESD), fire & gas, and functional safety compliance.", 
-          keywords: "IEC 61508, ISO 13849, Functional Safety Audits, PLe Rating" 
-        },
-        { 
-          name: "Precision Motion Control", 
-          desc: "Multi-axis servo orchestration and robotics integration for assembly lines, pick-and-place systems, and high-throughput material handling.", 
-          keywords: "Servo Systems, 6-Axis Robotics, Gantry Logic, Kinetic Sync" 
-        },
-        { 
-          name: "Intelligent Control Panels", 
-          desc: "Bespoke LV/MV panel engineering featuring thermal profiling, EPLAN documentation, and hardware-enforced industrial cybersecurity.", 
-          keywords: "UL 508A, IEC 61439, Thermal Simulation, MCC/PCC Integration" 
-        }
-      ],
-      schematic: (
-        <svg viewBox="0 0 400 220" className="w-full h-full text-sky-400">
-          <rect x="140" y="20" width="120" height="60" rx="4" fill="currentColor" fillOpacity="0.05" stroke="currentColor" strokeWidth="2" />
-          <text x="200" y="55" fontSize="12" textAnchor="middle" fill="currentColor" fontWeight="bold">MASTER PLC</text>
-          <path d="M200 80 V120" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" className="animate-pulse" />
-          <g className="animate-[flowLine_4s_linear_infinite]">
-            <path d="M120 140 H280" stroke="currentColor" strokeWidth="1" strokeDasharray="5 5" />
-          </g>
-          <rect x="40" y="140" width="80" height="40" rx="4" fill="currentColor" fillOpacity="0.1" stroke="currentColor" strokeWidth="1" />
-          <rect x="280" y="140" width="80" height="40" rx="4" fill="currentColor" fillOpacity="0.1" stroke="currentColor" strokeWidth="1" />
-          <circle cx="120" cy="140" r="4" fill="currentColor" />
-          <circle cx="280" cy="140" r="4" fill="currentColor" />
-          <text x="80" y="165" fontSize="8" textAnchor="middle" fill="currentColor">IO NODE 1</text>
-          <text x="320" y="165" fontSize="8" textAnchor="middle" fill="currentColor">IO NODE 2</text>
-        </svg>
-      )
+      id: "agri",
+      name: "Agriculture 4.0",
+      icon: <Leaf />,
+      title: "Sustainable Agritech & Automated Cultivation",
+      description: "We modernize the farm-to-table ecosystem by deploying mesh-networked sensor arrays and precision irrigation logic. Our systems ensure that resource consumption is minimized while yield consistency is maximized through deterministic control.",
+      impact: "By implementing closed-loop automation, we reduce water waste by 40% and increase crop throughput via optimized nutrient delivery schedules.",
+      keywords: ["Smart Irrigation", "LoRaWAN Sensors", "Greenhouse Climate Control", "Automated Fertigation"],
+      stats: { oee: "+28%", waste: "-42%", yield: "+15%" },
+      color: "emerald"
     },
     {
-      id: "it",
-      title: "Digitalization (IT)",
-      icon: <Network size={40} />,
-      summary: "We architect the neural network of the modern enterprise. Our digitalization stack focuses on Unified Namespace (UNS) architecture to ensure data flows seamlessly from sensor to cloud.",
-      subServices: [
-        { 
-          name: "Unified Namespace (UNS)", 
-          desc: "Creating a single source of truth using MQTT brokers. We transform rigid hierarchy into an event-driven infrastructure where data is discoverable.", 
-          keywords: "MQTT Sparkplug B, HiveMQ, EMQX, Data Modeling, Node-RED" 
-        },
-        { 
-          name: "IIoT & Edge Connectivity", 
-          desc: "Deploying edge-computing nodes to process telemetry locally, reducing latency and cloud costs while ensuring 100% data sovereignty.", 
-          keywords: "Linux Edge Gateways, Docker Containers, OPC-UA, Modbus TCP" 
-        },
-        { 
-          name: "Legacy-to-Cloud Bridging", 
-          desc: "Retrofitting 20-year-old machinery with smart sensors and serial-to-ethernet gateways to bring 'dark assets' into the digital fold.", 
-          keywords: "RS-485 Retrofitting, Protocol Conversion, AWS IoT Core, Azure IoT Hub" 
-        },
-        { 
-          name: "Industrial Cybersecurity", 
-          desc: "Air-gapping critical assets and implementing Zero Trust architectures for OT/IT convergence zones. Secure remote access for OEMs.", 
-          keywords: "IEC 62443 Standards, Network Micro-Segmentation, VPN Tunnels" 
-        }
-      ],
-      schematic: (
-        <svg viewBox="0 0 400 220" className="w-full h-full text-sky-400">
-          <circle cx="200" cy="110" r="50" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="10 5" className="animate-[spin_30s_linear_infinite]" />
-          <text x="200" y="115" fontSize="14" textAnchor="middle" fill="currentColor" fontWeight="black">UNS</text>
-          <g className="opacity-40">
-             <path d="M100 110 L150 110" stroke="currentColor" strokeWidth="2" className="animate-pulse" />
-             <path d="M250 110 L300 110" stroke="currentColor" strokeWidth="2" className="animate-pulse" />
-             <path d="M200 60 V10" stroke="currentColor" strokeWidth="2" className="animate-pulse" />
-          </g>
-          <circle cx="100" cy="110" r="4" fill="currentColor" />
-          <circle cx="300" cy="110" r="4" fill="currentColor" />
-          <circle cx="200" cy="10" r="4" fill="currentColor" />
-        </svg>
-      )
+      id: "mining",
+      name: "Smart Mining",
+      icon: <Pickaxe />,
+      title: "Critical Safety Robotics & Deep-Shaft Telemetry",
+      description: "Mining environments demand zero-failure infrastructure. SGA integrates ruggedized PLC architectures and high-bandwidth fiber backbones to monitor toxic gas levels, structural integrity, and autonomous hauling fleets in real-time.",
+      impact: "Eliminating human presence in high-risk zones through remote robotics reduces LTI (Lost Time Injury) rates to zero while maintaining 24/7 production cycles.",
+      keywords: ["ATEX Compliance", "Autonomous Haulage", "Ventilation On Demand", "Gas Sensing"],
+      stats: { safety: "100%", uptime: "+18%", energy: "-22%" },
+      color: "orange"
     },
     {
-      id: "viz",
-      title: "Visualization",
-      icon: <Monitor size={40} />,
-      summary: "If you can't see it, you can't manage it. We design high-performance HMIs and Enterprise Dashboards that contextualize raw data into actionable business intelligence.",
-      subServices: [
-        { 
-          name: "High-Performance HMI", 
-          desc: "Designing ISA-101 compliant interfaces that prioritize operator situational awareness, minimizing cognitive load during critical alarms.", 
-          keywords: "Ignition Perspective, Aveva, WinCC, Web-Based Visualization" 
-        },
-        { 
-          name: "Real-time Digital Twins", 
-          desc: "Virtual replicas of physical assets. We use real-time telemetry to simulate 'what-if' scenarios without interrupting actual production flows.", 
-          keywords: "3D Rendering, Physics Simulation, Asset Modeling, VR/AR Support" 
-        },
-        { 
-          name: "Enterprise OEE Analytics", 
-          desc: "Cloud-native telemetry providing a unified view of Overall Equipment Effectiveness across global plant locations. Breakdown and downtime tracking.", 
-          keywords: "React Dashboards, Grafana, PowerBI, SQL Server integration" 
-        }
-      ],
-      schematic: (
-        <svg viewBox="0 0 400 220" className="w-full h-full text-sky-400">
-          <rect x="80" y="40" width="240" height="140" rx="8" fill="none" stroke="currentColor" strokeWidth="2" />
-          <rect x="100" y="60" width="60" height="30" fill="currentColor" fillOpacity="0.1" />
-          <rect x="170" y="60" width="60" height="30" fill="currentColor" fillOpacity="0.1" />
-          <rect x="240" y="60" width="60" height="30" fill="currentColor" fillOpacity="0.1" />
-          <path d="M100 150 Q170 100 240 150 T300 120" fill="none" stroke="currentColor" strokeWidth="2" className="animate-pulse" />
-        </svg>
-      )
+      id: "pharma",
+      name: "Life Sciences & Pharma",
+      icon: <Microscope />,
+      title: "Ultra-Compliant Batching & Sterile Process Control",
+      description: "Precision is non-negotiable in pharmaceutical manufacturing. We design GAMP 5 compliant control systems that manage complex chemical reactions with milligram accuracy, ensuring full traceability and regulatory alignment.",
+      impact: "Our automated batch reporting reduces audit preparation time by 80% and ensures that product quality remains within tight standard deviations.",
+      keywords: ["21 CFR Part 11", "GAMP 5", "Batch Engine", "Cleanroom Automation"],
+      stats: { audit: "100%", quality: "99.9%", time: "-35%" },
+      color: "blue"
     },
     {
-      id: "opt",
-      title: "Optimization",
-      icon: <TrendingUp size={40} />,
-      summary: "Transition from reactive to proactive operations. We use advanced analytics to maximize throughput, reduce energy waste, and extend asset lifespan.",
-      subServices: [
-        { 
-          name: "Predictive Maintenance (PdM)", 
-          desc: "Vibration and thermal anomaly detection using machine learning. Identify bearing wear or motor failure weeks before they cause unplanned downtime.", 
-          keywords: "FFT Analysis, Vibration Telemetry, Health Scorecard, Asset Longevity" 
-        },
-        { 
-          name: "Energy Management (EMS)", 
-          desc: "Automated load-shedding and power quality monitoring. Aligning production schedules with energy tariffs to slash carbon footprints.", 
-          keywords: "ISO 50001 Compliance, Peak Shaving, Power Factor Optimization" 
-        },
-        { 
-          name: "Advanced Process Control (APC)", 
-          desc: "PID loop tuning and multivariable control to stabilize complex chemical or thermal processes, maximizing material yield.", 
-          keywords: "Ziegler-Nichols, Auto-Tuning, Fuzzy Logic, MPC Control" 
-        }
-      ],
-      schematic: (
-        <svg viewBox="0 0 400 220" className="w-full h-full text-sky-400">
-           <path d="M50 180 L120 160 L190 170 L260 110 L330 60" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-           <circle cx="330" cy="60" r="8" fill="currentColor" className="animate-ping" />
-           <path d="M50 180 H350 M50 180 V20" stroke="currentColor" strokeWidth="1" strokeOpacity="0.3" />
-           <text x="350" y="55" fontSize="10" fill="currentColor" fontWeight="bold">OPTIMIZED PEAK</text>
-        </svg>
-      )
+      id: "energy",
+      name: "Energy & Utilities",
+      icon: <PowerIcon />,
+      title: "Grid Resilience & Substation Digitalization",
+      description: "The transition to renewables requires a smarter grid. SGA provides self-healing substation automation and microgrid control logic that balances intermittent solar/wind inputs with industrial demand.",
+      impact: "Improving grid stability through automated load-shedding prevents costly blackout events and optimizes the lifespan of high-value transformer assets.",
+      keywords: ["IEC 61850", "Smart Grid", "Microgrid Controller", "Power Quality"],
+      stats: { reliability: "99.99%", cost: "-15%", carbon: "-20%" },
+      color: "sky"
+    },
+    {
+      id: "fmcg",
+      name: "FMCG & Packaging",
+      icon: <Package />,
+      title: "High-Speed Logistics & Predictive Sorting",
+      description: "In the world of FMCG, speed is the only metric that matters. We deploy 6-axis robotics and vision-guided sorting systems that handle thousands of units per hour with zero manual intervention.",
+      impact: "Predictive maintenance algorithms identify motor wear before failure, preventing unplanned downtime that costs thousands per minute in lost production.",
+      keywords: ["Vision Systems", "High-Speed Sorting", "Predictive PdM", "Palletizing Robotics"],
+      stats: { ppm: "+250", downtime: "-50%", roi: "14mo" },
+      color: "indigo"
     }
   ];
 
   return (
     <div className="pt-32 pb-20 animate-reveal container mx-auto px-6">
-      {/* Page Hero */}
-      <div className="max-w-4xl mb-32 reveal">
+      {/* Header Section */}
+      <div className="max-w-4xl mb-16 reveal">
         <div className="inline-flex items-center space-x-2 text-sky-400 mb-6 bg-sky-500/10 px-4 py-1 rounded-full border border-sky-500/20">
-          <Zap size={14} className="animate-pulse" />
-          <span className="text-[10px] font-black uppercase tracking-[0.2em]">Our Technical Capabilities</span>
+          <Target size={14} className="animate-pulse" />
+          <span className="text-[10px] font-black uppercase tracking-[0.2em]">Industry-Leading Specialization</span>
         </div>
         <h1 className="text-5xl md:text-8xl font-black text-main mb-8 leading-tight tracking-tighter">
-          Industrial <span className="text-sky-400">Ecosystems.</span>
+          Domain <span className="text-sky-400">Mastery.</span>
         </h1>
         <p className="text-xl text-muted leading-relaxed max-w-2xl">
-          SGA provides a cohesive engineering architecture that spans hardware logic, secure networking, and cloud-tier intelligence. We build systems that don't just work—they think.
+          At SGA, we don't just provide generic code. We provide deep-sector engineering expertise that understands the unique physics, regulations, and financial drivers of your industry.
         </p>
       </div>
 
-      {/* Services Grid */}
-      <div className="space-y-64">
-        {categories.map((cat, i) => (
-          <section key={cat.id} className="grid lg:grid-cols-12 gap-16 items-start reveal">
-            {/* Left: Summary and Animated Schematic */}
-            <div className={`lg:col-span-5 lg:sticky lg:top-40 ${i % 2 !== 0 ? 'lg:order-last' : ''}`}>
-              <div className="glass p-10 md:p-14 rounded-[3.5rem] border-sky-500/10 bg-slate-950/40 relative overflow-hidden group">
-                <div className="mb-10 p-5 bg-sky-500/10 rounded-2xl inline-flex text-sky-400 group-hover:bg-sky-500 group-hover:text-white transition-all duration-500 shadow-lg">
-                  {cat.icon}
-                </div>
-                
-                <h2 className="text-4xl font-black text-main mb-6">{cat.title}</h2>
-                <p className="text-muted text-sm leading-relaxed mb-10">{cat.summary}</p>
-                
-                {/* Custom Schematic Box */}
-                <div className="aspect-video glass rounded-[2rem] bg-slate-900/40 border-sky-500/5 flex items-center justify-center p-8 relative overflow-hidden">
-                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-from)_0%,_transparent_70%)] from-sky-500/5 pointer-events-none" />
-                   {cat.schematic}
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Sub-service Breakdown */}
-            <div className="lg:col-span-7 space-y-8">
-              <div className="grid gap-6">
-                {cat.subServices.map((sub, idx) => (
-                  <ParallaxCard key={idx} className="glass p-10 rounded-[2.5rem] border-sky-500/10 bg-gradient-to-br from-sky-500/5 to-transparent hover:border-sky-400/40 group transition-all duration-500">
-                    <div className="flex items-start justify-between mb-4">
-                      <h3 className="text-2xl font-bold text-main group-hover:text-sky-400 transition-colors">{sub.name}</h3>
-                      <div className="w-8 h-8 rounded-full bg-sky-500/5 border border-sky-500/10 flex items-center justify-center text-sky-500 opacity-0 group-hover:opacity-100 transition-opacity">
-                         <ChevronRight size={16} />
-                      </div>
-                    </div>
-                    <p className="text-muted text-sm leading-relaxed mb-8">{sub.desc}</p>
-                    
-                    {/* Keyword Tags */}
-                    <div className="flex flex-wrap gap-2">
-                      {sub.keywords.split(', ').map((kw, kIdx) => (
-                        <span key={kIdx} className="px-3 py-1 bg-slate-950/60 rounded-lg text-[9px] font-black text-sky-500/80 border border-sky-500/10 uppercase tracking-[0.15em] hover:bg-sky-500/10 hover:border-sky-500/30 transition-colors cursor-default">
-                          {kw}
-                        </span>
-                      ))}
-                    </div>
-                  </ParallaxCard>
-                ))}
-              </div>
-
-              {/* Consultation CTA for each section */}
-              <div className="mt-12 p-1 glass bg-sky-500/5 rounded-[2rem] border-sky-500/10 overflow-hidden group">
-                <button 
-                  onClick={() => setPage('contact')} 
-                  className="w-full py-8 bg-transparent hover:bg-sky-500 text-main hover:text-white font-black rounded-[1.9rem] transition-all flex items-center justify-center space-x-6 uppercase tracking-[0.4em] text-xs"
-                >
-                  <span>Request audit for {cat.title}</span>
-                  <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" />
-                </button>
-              </div>
-            </div>
-          </section>
+      {/* Sector Navigation - Interactive Tabs */}
+      <div className="flex flex-wrap gap-3 mb-12 reveal">
+        {sectors.map((s, i) => (
+          <button 
+            key={i} 
+            onClick={() => setActive(i)} 
+            className={`px-6 py-4 rounded-2xl font-black uppercase text-[10px] tracking-widest flex items-center space-x-3 transition-all duration-500 border ${
+              active === i 
+                ? 'bg-sky-500 text-white border-sky-400 shadow-[0_10px_30px_-10px_rgba(14,165,233,0.5)] scale-105' 
+                : 'glass text-muted border-sky-500/10 hover:border-sky-500/30'
+            }`}
+          >
+            <span className={active === i ? 'text-white' : 'text-sky-400'}>{s.icon}</span>
+            <span>{s.name}</span>
+          </button>
         ))}
       </div>
 
-      {/* Closing Value Proposition */}
-      <section className="mt-48 py-32 border-t border-sky-500/10 text-center reveal">
-         <div className="max-w-3xl mx-auto">
-            <h2 className="text-4xl font-black text-main mb-8">Integrated <span className="text-sky-400">Architecture.</span></h2>
-            <p className="text-muted text-lg mb-12">
-              Our services are designed to interlock. Automation provides the motion, Digitalization the intelligence, Visualization the oversight, and Optimization the profit.
+      {/* Main Content Area */}
+      <div className="relative min-h-[600px] reveal">
+        {sectors.map((s, i) => (
+          active === i && (
+            <div key={i} className="animate-reveal">
+              <div className="glass p-10 md:p-20 rounded-[4rem] border-sky-500/10 bg-main/10 relative overflow-hidden shadow-2xl">
+                {/* Decorative Background Icon */}
+                <div className="absolute -right-20 -bottom-20 opacity-[0.03] text-main transform rotate-12 scale-[3]">
+                  {s.icon}
+                </div>
+
+                <div className="grid lg:grid-cols-12 gap-16 relative z-10">
+                  {/* Left: Detailed Info */}
+                  <div className="lg:col-span-7 space-y-10">
+                    <div>
+                      <h2 className="text-4xl md:text-5xl font-black text-main mb-6 leading-tight">{s.title}</h2>
+                      <p className="text-muted text-lg leading-relaxed mb-6 font-medium">{s.description}</p>
+                      <div className="p-6 bg-sky-500/5 rounded-3xl border border-sky-500/10 italic text-sky-400 text-sm font-bold">
+                        " {s.impact} "
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted">Technical Framework</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {s.keywords.map((kw, kIdx) => (
+                          <span key={kIdx} className="px-4 py-2 bg-main/10 rounded-xl text-[10px] font-black text-sky-500 border border-sky-500/10 uppercase tracking-widest">
+                            {kw}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-6">
+                      <button 
+                        onClick={() => setPage('contact')} 
+                        className="px-10 py-5 bg-sky-500 text-white font-black rounded-2xl flex items-center space-x-4 shadow-xl hover:bg-sky-400 transition-all uppercase tracking-[0.2em] text-[10px]"
+                      >
+                        <span>Deploy {s.name} Solution</span>
+                        <ArrowRight size={18} />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Right: Stats & Telemetry */}
+                  <div className="lg:col-span-5 space-y-8">
+                    <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted text-center lg:text-left">Performance Metrics</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6">
+                      {Object.entries(s.stats).map(([key, value], idx) => (
+                        <ParallaxCard key={idx} className="glass p-8 rounded-3xl border-sky-500/10 bg-main/10 group shadow-lg">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <div className="text-[10px] font-black text-muted uppercase tracking-[0.3em] mb-1">{key} Improvement</div>
+                              <div className="text-4xl font-black text-sky-400 group-hover:scale-110 transition-transform origin-left">{value}</div>
+                            </div>
+                            <div className="p-3 bg-sky-500/10 text-sky-400 rounded-xl">
+                              <TrendingUp size={24} />
+                            </div>
+                          </div>
+                          {/* Animated "data" bar */}
+                          <div className="mt-6 h-1 w-full bg-main/10 rounded-full overflow-hidden">
+                             <div 
+                               className="h-full bg-sky-500 animate-[flowLine_2s_linear_infinite]" 
+                               style={{ width: '70%', backgroundSize: '20px 100%' }}
+                             />
+                          </div>
+                        </ParallaxCard>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )
+        ))}
+      </div>
+
+      {/* Global Capability Section */}
+      <section className="mt-48 reveal">
+        <div className="text-center max-w-3xl mx-auto mb-20">
+          <h2 className="text-4xl font-black text-main mb-6">Cross-Sector <span className="text-sky-400">Engineering.</span></h2>
+          <p className="text-muted font-bold text-sm uppercase tracking-widest">Universal principles of safety, efficiency, and reliability.</p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-12">
+          {[
+            { 
+              i: <Cpu />, 
+              t: "Universal PLC Logic", 
+              d: "Hardware-agnostic programming that ensures your logic remains consistent even if your hardware vendor changes." 
+            },
+            { 
+              i: <Activity />, 
+              t: "Real-Time Telemetry", 
+              d: "Ultra-low latency data pipelines that provide sub-millisecond visibility into your process state." 
+            },
+            { 
+              i: <Workflow />, 
+              t: "Compliant Architecture", 
+              d: "Systems built from the ground up to meet international standards (ISO, IEC, ISA) by default." 
+            }
+          ].map((feat, idx) => (
+            <div key={idx} className="glass p-12 rounded-[3rem] border-sky-500/10 hover:border-sky-500/30 transition-all text-center group bg-main/5 shadow-xl">
+              <div className="inline-flex p-5 bg-sky-500/10 text-sky-400 rounded-2xl mb-8 group-hover:bg-sky-500 group-hover:text-white transition-all">
+                {feat.i}
+              </div>
+              <h3 className="text-xl font-bold text-main mb-4 uppercase tracking-widest">{feat.t}</h3>
+              <p className="text-muted text-sm leading-relaxed font-medium">{feat.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Call to Action Footer */}
+      <section className="mt-40 p-12 md:p-24 rounded-[4rem] glass border-sky-500/10 bg-sky-500/5 text-center reveal overflow-hidden relative shadow-2xl">
+         <div className="absolute top-0 left-0 w-full h-[2px] bg-sky-500/20 animate-[auditScan_5s_linear_infinite]" />
+         <div className="relative z-10">
+            <h2 className="text-4xl md:text-6xl font-black text-main mb-8 leading-tight">Ready to Optimize Your <br/><span className="text-sky-400">Industrial Output?</span></h2>
+            <p className="text-muted text-lg mb-12 max-w-2xl mx-auto font-bold uppercase tracking-widest text-[11px]">
+               Connect with our Hyderabad center of excellence for a specialized technical audit.
             </p>
-            <div className="grid md:grid-cols-3 gap-8">
-               {[
-                 { i: <Binary size={20}/>, l: "Protocol Neutral", d: "Integration across all major OEMs." },
-                 { i: <GanttChart size={20}/>, l: "Scalable Logic", d: "Built for future expansion." },
-                 { i: <Microchip size={20}/>, l: "Edge Native", d: "Distributed computing as standard." }
-               ].map((item, idx) => (
-                 <div key={idx} className="glass p-8 rounded-3xl border-sky-500/5 text-left">
-                    <div className="text-sky-400 mb-4">{item.i}</div>
-                    <div className="text-xs font-black text-main uppercase tracking-widest mb-2">{item.l}</div>
-                    <div className="text-[10px] text-muted leading-relaxed">{item.d}</div>
-                 </div>
-               ))}
+            <div className="flex flex-col md:flex-row items-center justify-center gap-6">
+               <button onClick={() => setPage('contact')} className="px-12 py-5 bg-sky-500 text-white font-black rounded-2xl shadow-2xl hover:bg-sky-400 transition-all uppercase tracking-[0.3em] text-[10px]">
+                  Book Technical Audit
+               </button>
+               <button onClick={() => setPage('services')} className="px-12 py-5 glass text-main font-black rounded-2xl border-sky-500/20 hover:border-sky-500 transition-all uppercase tracking-[0.3em] text-[10px]">
+                  Explore Solutions
+               </button>
             </div>
          </div>
       </section>
     </div>
   );
 };
-
-const ChevronRight = ({ size }: { size: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="m9 18 6-6-6-6" />
-  </svg>
-);
