@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { ParallaxCard } from './Components';
 
-export const ExpertisePage: React.FC<{ setPage: (p: string) => void }> = ({ setPage }) => {
+export const ServicesPage: React.FC<{ setPage: (p: string) => void }> = ({ setPage }) => {
   const [active, setActive] = useState(0);
 
   const sectors = [
