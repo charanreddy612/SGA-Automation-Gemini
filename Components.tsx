@@ -66,7 +66,7 @@ export const ParallaxCard: React.FC<{ children: React.ReactNode; className?: str
 
 export const AnimatedCounter: React.FC<{ value: string; label: string; icon?: React.ReactNode }> = ({ value, label, icon }) => {
   const numericValue = parseInt(value.match(/\d+/)?.[0] || "0");
-  const suffix = value.replace(/\d+/g, "");
+  const suffix = value.replace(/^\d+/, "");
   const [count, setCount] = useState(0);
   const elementRef = useRef<HTMLDivElement>(null);
 
