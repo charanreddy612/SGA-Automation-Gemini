@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { 
   Leaf, 
@@ -19,7 +18,7 @@ import {
 } from 'lucide-react';
 import { ParallaxCard } from './Components';
 
-export const ExpertisePage: React.FC<{ setPage: (p: string) => void }> = ({ setPage }) => {
+export const ExpertisePage: React.FC<{ setPage: (p: string) => void; theme?: string }> = ({ setPage, theme = 'dark' }) => {
   const [active, setActive] = useState(0);
 
   const sectors = [
@@ -80,16 +79,20 @@ export const ExpertisePage: React.FC<{ setPage: (p: string) => void }> = ({ setP
     }
   ];
 
+  const isDark = theme === 'dark';
+  const accentText = isDark ? 'text-sky-400' : 'text-sky-600';
+  const containerBg = isDark ? 'bg-main/10' : 'bg-white/80';
+
   return (
     <div className="pt-32 pb-20 animate-reveal container mx-auto px-6">
       {/* Header Section */}
       <div className="max-w-4xl mb-16 reveal">
-        <div className="inline-flex items-center space-x-2 text-sky-400 mb-6 bg-sky-500/10 px-4 py-1 rounded-full border border-sky-500/20">
+        <div className="inline-flex items-center space-x-2 text-sky-500 mb-6 bg-sky-500/10 px-4 py-1 rounded-full border border-sky-500/20">
           <Target size={14} className="animate-pulse" />
           <span className="text-[10px] font-black uppercase tracking-[0.2em]">Industry-Leading Specialization</span>
         </div>
         <h1 className="text-5xl md:text-8xl font-black text-main mb-8 leading-tight tracking-tighter">
-          Domain <span className="text-sky-400">Mastery.</span>
+          Domain <span className={accentText}>Mastery.</span>
         </h1>
         <p className="text-xl text-muted leading-relaxed max-w-2xl">
           At SGA, we don't just provide generic code. We provide deep-sector engineering expertise that understands the unique physics, regulations, and financial drivers of your industry.
@@ -108,7 +111,7 @@ export const ExpertisePage: React.FC<{ setPage: (p: string) => void }> = ({ setP
                 : 'glass text-muted border-sky-500/10 hover:border-sky-500/30'
             }`}
           >
-            <span className={active === i ? 'text-white' : 'text-sky-400'}>{s.icon}</span>
+            <span className={active === i ? 'text-white' : 'text-sky-500'}>{s.icon}</span>
             <span>{s.name}</span>
           </button>
         ))}
@@ -119,7 +122,7 @@ export const ExpertisePage: React.FC<{ setPage: (p: string) => void }> = ({ setP
         {sectors.map((s, i) => (
           active === i && (
             <div key={i} className="animate-reveal">
-              <div className="glass p-10 md:p-20 rounded-[4rem] border-sky-500/10 bg-gradient-to-br from-slate-900/60 to-transparent relative overflow-hidden">
+              <div className={`glass p-10 md:p-20 rounded-[4rem] border-sky-500/10 ${containerBg} relative overflow-hidden shadow-2xl transition-colors duration-500`}>
                 {/* Decorative Background Icon */}
                 <div className="absolute -right-20 -bottom-20 opacity-[0.03] text-main transform rotate-12 scale-[3]">
                   {s.icon}
@@ -130,8 +133,8 @@ export const ExpertisePage: React.FC<{ setPage: (p: string) => void }> = ({ setP
                   <div className="lg:col-span-7 space-y-10">
                     <div>
                       <h2 className="text-4xl md:text-5xl font-black text-main mb-6 leading-tight">{s.title}</h2>
-                      <p className="text-muted text-lg leading-relaxed mb-6">{s.description}</p>
-                      <div className="p-6 bg-sky-500/5 rounded-3xl border border-sky-500/10 italic text-sky-400 text-sm">
+                      <p className="text-muted text-lg leading-relaxed mb-6 font-medium">{s.description}</p>
+                      <div className={`p-6 bg-sky-500/5 rounded-3xl border border-sky-500/10 italic ${accentText} text-sm font-bold shadow-sm`}>
                         " {s.impact} "
                       </div>
                     </div>
@@ -140,7 +143,7 @@ export const ExpertisePage: React.FC<{ setPage: (p: string) => void }> = ({ setP
                       <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted">Technical Framework</h4>
                       <div className="flex flex-wrap gap-2">
                         {s.keywords.map((kw, kIdx) => (
-                          <span key={kIdx} className="px-4 py-2 bg-slate-950/40 rounded-xl text-[10px] font-bold text-sky-500 border border-sky-500/10 uppercase tracking-widest">
+                          <span key={kIdx} className={`px-4 py-2 ${isDark ? 'bg-main/20' : 'bg-slate-200/50'} rounded-xl text-[10px] font-black text-sky-600 border border-sky-500/10 uppercase tracking-widest`}>
                             {kw}
                           </span>
                         ))}
@@ -163,18 +166,18 @@ export const ExpertisePage: React.FC<{ setPage: (p: string) => void }> = ({ setP
                     <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted text-center lg:text-left">Performance Metrics</h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6">
                       {Object.entries(s.stats).map(([key, value], idx) => (
-                        <ParallaxCard key={idx} className="glass p-8 rounded-3xl border-sky-500/10 bg-slate-950/40 group">
+                        <ParallaxCard key={idx} className={`glass p-8 rounded-3xl border-sky-500/10 ${isDark ? 'bg-main/20' : 'bg-white/90 shadow-lg'} group`}>
                           <div className="flex items-center justify-between">
                             <div>
                               <div className="text-[10px] font-black text-muted uppercase tracking-[0.3em] mb-1">{key} Improvement</div>
-                              <div className="text-4xl font-black text-sky-400 group-hover:scale-110 transition-transform origin-left">{value}</div>
+                              <div className={`text-4xl font-black ${accentText} group-hover:scale-110 transition-transform origin-left`}>{value}</div>
                             </div>
-                            <div className="p-3 bg-sky-500/10 text-sky-400 rounded-xl">
+                            <div className="p-3 bg-sky-500/10 text-sky-500 rounded-xl">
                               <TrendingUp size={24} />
                             </div>
                           </div>
                           {/* Animated "data" bar */}
-                          <div className="mt-6 h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+                          <div className="mt-6 h-1 w-full bg-main/10 rounded-full overflow-hidden">
                              <div 
                                className="h-full bg-sky-500 animate-[flowLine_2s_linear_infinite]" 
                                style={{ width: '70%', backgroundSize: '20px 100%' }}
@@ -194,8 +197,8 @@ export const ExpertisePage: React.FC<{ setPage: (p: string) => void }> = ({ setP
       {/* Global Capability Section */}
       <section className="mt-48 reveal">
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <h2 className="text-4xl font-black text-main mb-6">Cross-Sector <span className="text-sky-400">Engineering.</span></h2>
-          <p className="text-muted">While we specialize in domains, our core engineering stack is built on universal principles of safety, efficiency, and reliability.</p>
+          <h2 className="text-4xl font-black text-main mb-6">Cross-Sector <span className={accentText}>Engineering.</span></h2>
+          <p className="text-muted font-bold text-sm uppercase tracking-widest">Universal principles of safety, efficiency, and reliability.</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-12">
@@ -216,24 +219,24 @@ export const ExpertisePage: React.FC<{ setPage: (p: string) => void }> = ({ setP
               d: "Systems built from the ground up to meet international standards (ISO, IEC, ISA) by default." 
             }
           ].map((feat, idx) => (
-            <div key={idx} className="glass p-12 rounded-[3rem] border-sky-500/10 hover:border-sky-500/30 transition-all text-center group">
-              <div className="inline-flex p-5 bg-sky-500/10 text-sky-400 rounded-2xl mb-8 group-hover:bg-sky-500 group-hover:text-white transition-all">
+            <div key={idx} className={`glass p-12 rounded-[3rem] border-sky-500/10 hover:border-sky-500/30 transition-all text-center group ${isDark ? 'bg-main/5' : 'bg-white/60'} shadow-xl`}>
+              <div className="inline-flex p-5 bg-sky-500/10 text-sky-500 rounded-2xl mb-8 group-hover:bg-sky-500 group-hover:text-white transition-all">
                 {feat.i}
               </div>
               <h3 className="text-xl font-bold text-main mb-4 uppercase tracking-widest">{feat.t}</h3>
-              <p className="text-muted text-sm leading-relaxed">{feat.d}</p>
+              <p className="text-muted text-sm leading-relaxed font-medium">{feat.d}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Call to Action Footer */}
-      <section className="mt-40 p-12 md:p-24 rounded-[4rem] glass border-sky-500/10 bg-sky-500/5 text-center reveal overflow-hidden relative">
+      <section className={`mt-40 p-12 md:p-24 rounded-[4rem] glass border-sky-500/10 ${isDark ? 'bg-sky-500/5' : 'bg-sky-100/30'} text-center reveal overflow-hidden relative shadow-2xl`}>
          <div className="absolute top-0 left-0 w-full h-[2px] bg-sky-500/20 animate-[auditScan_5s_linear_infinite]" />
          <div className="relative z-10">
-            <h2 className="text-4xl md:text-6xl font-black text-main mb-8 leading-tight">Ready to Optimize Your <br/><span className="text-sky-400">Industrial Output?</span></h2>
-            <p className="text-muted text-lg mb-12 max-w-2xl mx-auto">
-               Connect with our Hyderabad center of excellence to schedule a specialized technical audit for your specific sector requirements.
+            <h2 className="text-4xl md:text-6xl font-black text-main mb-8 leading-tight">Ready to Optimize Your <br/><span className={accentText}>Industrial Output?</span></h2>
+            <p className="text-muted text-lg mb-12 max-w-2xl mx-auto font-bold uppercase tracking-widest text-[11px]">
+               Connect with our Hyderabad center of excellence for a specialized technical audit.
             </p>
             <div className="flex flex-col md:flex-row items-center justify-center gap-6">
                <button onClick={() => setPage('contact')} className="px-12 py-5 bg-sky-500 text-white font-black rounded-2xl shadow-2xl hover:bg-sky-400 transition-all uppercase tracking-[0.3em] text-[10px]">
