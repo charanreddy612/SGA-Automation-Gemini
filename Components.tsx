@@ -16,7 +16,7 @@ export const SGALogo: React.FC<{ className?: string; scrolled?: boolean }> = ({ 
       />
     </div>
     <div className={`w-[2px] bg-[#1B9B34] opacity-80 shrink-0 transition-all duration-500 ease-out ${scrolled ? 'h-[50%]' : 'h-[70%]'}`}></div>
-    <div className="flex flex-col overflow-hidden relative">
+    <div className="flex flex-col relative">
       <span className={`text-sm md:text-lg font-bold tracking-[0.05em] text-[#1B9B34] whitespace-nowrap transition-all duration-700 ease-out ${scrolled ? 'translate-x-0' : 'translate-x-0 md:translate-x-1'}`}>
         SGA INDUSTRIAL AUTOMATIONS
       </span>
