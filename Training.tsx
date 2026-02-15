@@ -122,7 +122,7 @@ export const TrainingPage: React.FC<{ setPage: (p: string) => void }> = ({ setPa
     {
       q: "Is it suitable for beginners?",
       a: "Absolutely. Our curriculum is designed to start from the absolute fundamentals of field devices and progress through to advanced logic and enterprise visualization."
-    }
+    },
     {
       q: "What is the best PLC training course for beginners?",
       a: "A beginner-friendly PLC course should start with hardware basics and Ladder Logic programming, followed by hands-on practical sessions. Our structured PLC training ensures both theory and industrial application exposure."
@@ -131,18 +131,18 @@ export const TrainingPage: React.FC<{ setPage: (p: string) => void }> = ({ setPa
       q: "What is the difference between PLC and SCADA?",
       a: "PLC is the controller that executes automation logic, while SCADA is the supervisory system that monitors, logs, and visualizes process data."
     },
-      {
+    {
       q: "Is VFD training important for industrial jobs?",
       a: "Yes. Most industries use VFDs for energy-efficient motor control. Knowledge of VFD parameter setting and troubleshooting significantly improves employability.  "
     },
-        {
+    {
       q: "What is PID control in servo systems?",
       a: "PID (Proportional-Integral-Derivative) control ensures precise positioning by minimizing error and preventing overshoot in motion control systems."
     },
     {
       q: "What is the use of 4-20mA signal in automation?",
       a: "The 4-20mA signal standard allows reliable long-distance transmission of analog signals without interference, making it ideal for industrial environments."
-    },
+    }
   ];
 
   return (
