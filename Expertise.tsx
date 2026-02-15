@@ -80,8 +80,11 @@ export const ExpertisePage: React.FC<{ setPage: (p: string) => void; theme?: str
   ];
 
   const isDark = theme === 'dark';
-  const accentText = isDark ? 'text-sky-400' : 'text-sky-600';
-  const containerBg = isDark ? 'bg-main/10' : 'bg-white/80';
+  const accentText = isDark ? 'text-sky-400' : 'text-sky-700';
+  const labelText = isDark ? 'text-muted' : 'text-slate-500 font-bold';
+  const containerBg = isDark ? 'bg-main/10' : 'bg-white/90';
+  const cardBg = isDark ? 'bg-main/20' : 'bg-slate-50 shadow-lg';
+  const quoteBg = isDark ? 'bg-sky-500/5' : 'bg-sky-50 border-sky-200';
 
   return (
     <div className="pt-32 pb-20 animate-reveal container mx-auto px-6">
@@ -134,7 +137,7 @@ export const ExpertisePage: React.FC<{ setPage: (p: string) => void; theme?: str
                     <div>
                       <h2 className="text-4xl md:text-5xl font-black text-main mb-6 leading-tight">{s.title}</h2>
                       <p className="text-muted text-lg leading-relaxed mb-6 font-medium">{s.description}</p>
-                      <div className={`p-6 bg-sky-500/5 rounded-3xl border border-sky-500/10 italic ${accentText} text-sm font-bold shadow-sm`}>
+                      <div className={`p-8 ${quoteBg} rounded-3xl border italic ${accentText} text-sm font-bold shadow-sm leading-relaxed`}>
                         " {s.impact} "
                       </div>
                     </div>
@@ -143,7 +146,7 @@ export const ExpertisePage: React.FC<{ setPage: (p: string) => void; theme?: str
                       <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted">Technical Framework</h4>
                       <div className="flex flex-wrap gap-2">
                         {s.keywords.map((kw, kIdx) => (
-                          <span key={kIdx} className={`px-4 py-2 ${isDark ? 'bg-main/20' : 'bg-slate-200/50'} rounded-xl text-[10px] font-black text-sky-600 border border-sky-500/10 uppercase tracking-widest`}>
+                          <span key={kIdx} className={`px-4 py-2 ${isDark ? 'bg-main/20' : 'bg-slate-200/50'} rounded-xl text-[10px] font-black ${isDark ? 'text-sky-400' : 'text-sky-700'} border border-sky-500/10 uppercase tracking-widest`}>
                             {kw}
                           </span>
                         ))}
@@ -166,10 +169,10 @@ export const ExpertisePage: React.FC<{ setPage: (p: string) => void; theme?: str
                     <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted text-center lg:text-left">Performance Metrics</h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6">
                       {Object.entries(s.stats).map(([key, value], idx) => (
-                        <ParallaxCard key={idx} className={`glass p-8 rounded-3xl border-sky-500/10 ${isDark ? 'bg-main/20' : 'bg-white/90 shadow-lg'} group`}>
+                        <ParallaxCard key={idx} className={`p-8 rounded-3xl border border-sky-500/10 ${cardBg} group transition-all duration-500`}>
                           <div className="flex items-center justify-between">
                             <div>
-                              <div className="text-[10px] font-black text-muted uppercase tracking-[0.3em] mb-1">{key} Improvement</div>
+                              <div className={`text-[10px] uppercase tracking-[0.3em] mb-1 ${labelText}`}>{key} Improvement</div>
                               <div className={`text-4xl font-black ${accentText} group-hover:scale-110 transition-transform origin-left`}>{value}</div>
                             </div>
                             <div className="p-3 bg-sky-500/10 text-sky-500 rounded-xl">
@@ -177,7 +180,7 @@ export const ExpertisePage: React.FC<{ setPage: (p: string) => void; theme?: str
                             </div>
                           </div>
                           {/* Animated "data" bar */}
-                          <div className="mt-6 h-1 w-full bg-main/10 rounded-full overflow-hidden">
+                          <div className={`mt-6 h-1.5 w-full ${isDark ? 'bg-main/10' : 'bg-slate-200'} rounded-full overflow-hidden`}>
                              <div 
                                className="h-full bg-sky-500 animate-[flowLine_2s_linear_infinite]" 
                                style={{ width: '70%', backgroundSize: '20px 100%' }}
@@ -220,7 +223,7 @@ export const ExpertisePage: React.FC<{ setPage: (p: string) => void; theme?: str
             }
           ].map((feat, idx) => (
             <div key={idx} className={`glass p-12 rounded-[3rem] border-sky-500/10 hover:border-sky-500/30 transition-all text-center group ${isDark ? 'bg-main/5' : 'bg-white/60'} shadow-xl`}>
-              <div className="inline-flex p-5 bg-sky-500/10 text-sky-500 rounded-2xl mb-8 group-hover:bg-sky-500 group-hover:text-white transition-all">
+              <div className="inline-flex p-5 bg-sky-500/10 text-sky-400 rounded-2xl mb-8 group-hover:bg-sky-500 group-hover:text-white transition-all">
                 {feat.i}
               </div>
               <h3 className="text-xl font-bold text-main mb-4 uppercase tracking-widest">{feat.t}</h3>
