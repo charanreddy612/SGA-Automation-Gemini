@@ -289,8 +289,23 @@ export const Footer: React.FC = () => (
       </div>
       <div className="flex flex-col items-center md:items-end space-y-4">
          <div className="flex space-x-4">
-           <a href="#" className="p-2 glass rounded-full hover:text-[#1B9B34] transition-colors"><Linkedin size={18} /></a>
-           <a href="#" className="p-2 glass rounded-full hover:text-[#1B9B34] transition-colors"><Twitter size={18} /></a>
+           <a
+  href="https://www.linkedin.com/in/sga-industrial-automations-443a913aa/"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="p-2 glass rounded-full hover:text-[#1B9B34] transition-colors"
+>
+  <Linkedin size={18} />
+</a>
+
+<a
+  href="https://x.com/SgaAutomations"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="p-2 glass rounded-full hover:text-[#1B9B34] transition-colors"
+>
+  <Twitter size={18} />
+</a>
          </div>
          <p className="text-muted text-[10px] uppercase tracking-widest">© 2024 SGA Industrial Automations</p>
       </div>
