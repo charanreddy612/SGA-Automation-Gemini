@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { Menu, Sun, Moon, ChevronDown, MessageCircle, GraduationCap } from 'lucide-react';
 import { BackgroundRobotics, TestimonialCarousel, Footer, SGALogo } from './Components.tsx';
@@ -136,15 +137,15 @@ export default function App() {
 
       <main className="relative z-10">
         {page === 'home' && <HomePage setPage={setPage} />}
-        {page === 'about' && <AboutPage />}
-        {page === 'expertise' && <ExpertisePage setPage={setPage} />}
-        {page === 'services' && <ServicesPage setPage={setPage} />}
+        {page === 'about' && <AboutPage theme={theme} />}
+        {page === 'expertise' && <ExpertisePage setPage={setPage} theme={theme} />}
+        {page === 'services' && <ServicesPage setPage={setPage} theme={theme} />}
         {page === 'products' && <ProductsPage setPage={setPage} />}
         {page === 'products-delta' && <ProductsDeltaPage setPage={setPage} onRequestQuote={handleRequestQuote} />}
         {page === 'products-autonics' && <ProductsAutonicsPage setPage={setPage} onRequestQuote={handleRequestQuote} />}
         {page === 'products-swastik' && <ProductsSwastikPage setPage={setPage} onRequestQuote={handleRequestQuote} />}
-        {page === 'training' && <TrainingPage setPage={setPage} />}
-        {page === 'contact' && <ContactPage prefill={prefill} clearPrefill={() => setPrefill(null)} />}
+        {page === 'training' && <TrainingPage setPage={setPage} theme={theme} />}
+        {page === 'contact' && <ContactPage theme={theme} prefill={prefill} clearPrefill={() => setPrefill(null)} />}
         <TestimonialCarousel />
       </main>
       <Footer />
