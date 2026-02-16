@@ -281,7 +281,7 @@ export const Footer: React.FC = () => (
         <div className="mb-4">
           <SGALogo className="h-8 md:h-10" />
         </div>
-        <p className="text-muted text-[10px] uppercase tracking-widest leading-relaxed">Flat.no.101, R V Gayathri Arcade, <br/>Gayatri Nagar, Godavari Homes, Hyderabad, 500055</p>
+        <p className="text-muted text-[10px] uppercase tracking-widest leading-relaxed">Plot no 1-9-202/29/15A, <br/>EC complex, kushaiguda, Hyderabad, 500062</p>
       </div>
       <div className="text-center space-y-2">
          <div className="flex items-center justify-center space-x-2 text-xs font-bold text-main"><Phone size={14} className="text-[#1B9B34]"/><span>+91 7673902729</span></div>
