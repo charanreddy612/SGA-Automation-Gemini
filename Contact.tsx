@@ -54,7 +54,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ theme = 'dark', prefil
     { 
       i: <Navigation className="w-5 h-5" />, 
       l: "HQ Coordinates", 
-      v: "Flat.no.101, R V Gayathri Arcade, Gayatri Nagar, Godavari Homes, Quthbullapur, Hyderabad, Telangana, 500055", 
+      v: "Plot no 1-9-202/29/15A, EC complex, kushaiguda, Hyderabad, 500062", 
       a: "https://maps.google.com/?q=SGA+Industrial+Automations+Hyderabad",
       desc: "Global Operations Center"
     }
