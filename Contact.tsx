@@ -40,8 +40,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({ theme = 'dark', prefil
     { 
       i: <Mail className="w-5 h-5" />, 
       l: "Data Endpoint", 
-      v: "sgaindustrialautomations@zohomail.in, Contact@sgaautomation.com", 
-      a: "mailto:sgaindustrialautomations@zohomail.in, mailto:Contact@sgaautomation.com",
+      v: "sgaindustrialautomations@zohomail.in", 
+      a: "mailto:sgaindustrialautomations@zohomail.in",
+      desc: "Encrypted direct mail link"
+    },
+    { 
+      i: <Mail className="w-5 h-5" />, 
+      l: "Data Endpoint", 
+      v: "Contact@sgaautomation.com", 
+      a: "mailto:Contact@sgaautomation.com",
       desc: "Encrypted direct mail link"
     },
     { 
